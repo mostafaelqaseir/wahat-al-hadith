@@ -1,6 +1,6 @@
 <div align="center">
 
-![واحة الحديث • Hadith Oasis](assets/share.jpg)
+![واحة الحديث • Hadith Oasis](assets/share-2.jpg)
 
 # واحة الحديث · Hadith Oasis
 
@@ -44,7 +44,7 @@ Open **المكتبة الشاملة** and try `فتح الباري`. Filter by 
 | `assets/library.js` | فلترة الفهرس ومشاركة التطبيق | Catalogue filters and share controls |
 | `assets/voice.js` | القراءة الصوتية والبحث بالصوت | Read-aloud and voice search |
 | `assets/shamela.json` | القسم ومعرّف الكتاب والعنوان والمؤلف | Category ID, book ID, title, author |
-| `assets/share.jpg` | غلاف معاينة الرابط | Social preview, 1200 × 630 |
+| `assets/share-2.jpg` | غلاف معاينة الرابط | Social preview, 1200 × 630 |
 | `assets/screens.jpg` | لقطات من واجهة الهاتف | Mobile screenshots |
 | [APPLE-UI-INSTRUCTIONS.md](APPLE-UI-INSTRUCTIONS.md) | دليل التصميم | Interface guidelines |
 

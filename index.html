@@ -304,7 +304,7 @@ textarea.input-glass{resize:vertical}
 }
 @media print{.sidebar,.tabbar-wrap,header.top{display:none!important}
   body{background:#fff;color:#000}.wrap{padding-bottom:24px}}
-</style>
+.listenBox audio{display:block;width:100%;margin:8px 0}</style>
 <style>
 .coverHero{text-align:center;padding:14px 0 4px;color:var(--accent)}.coverOrn{width:92px;height:92px;color:var(--gold)}.coverHero h1{font-size:clamp(34px,8vw,48px);line-height:1.35;margin:8px 0 0}.coverHero p{color:var(--dim);margin:2px 0 0}
 .coverSearch{margin:16px auto!important}
@@ -323,17 +323,17 @@ textarea.input-glass{resize:vertical}
 .bigViz{width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0!important;position:fixed!important;inset:0;z-index:1000;background:var(--bg)!important;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;overflow:auto;border-radius:0}.bigViz .tools2{justify-content:center}.bigViz .chip{padding-inline:9px}body:has(.bigViz){overflow:hidden}
 @media(min-width:960px){#pairBar{bottom:18px}.frontSearch{max-width:760px}}
 </style>
-<meta name="description" content="ابحث في الكتب الستة، وتتبّع الإسناد وشجرة الرواة، واستمع إلى شروح مختارة.">
-<meta property="og:title" content="واحة الحديث">
-<meta property="og:description" content="ابحث في الكتب الستة، وتتبّع الإسناد وشجرة الرواة، واستمع إلى شروح مختارة.">
-<meta property="og:type" content="website">
+<meta name="description" content="تحقّق من أي حديث بالكتابة أو بصوتك، واستمع إلى صحيح البخاري حديثًا بحديث، وتتبّع السند في شجرة الرواة. مجاني، بلا إعلانات ولا حسابات.">
+<meta property="og:title" content="واحة الحديث · الكتب الستة ورواتها">
+<meta property="og:description" content="تحقّق من أي حديث بالكتابة أو بصوتك، واستمع إلى صحيح البخاري حديثًا بحديث، وتتبّع السند في شجرة الرواة. مجاني، بلا إعلانات ولا حسابات.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="واحة الحديث"><meta property="og:image:type" content="image/jpeg">
 <meta property="og:url" content="https://mostafaelqaseir.github.io/wahat-al-hadith/">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share.jpg">
+<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="واحة الحديث • الكتب الستة • شجرة الرواة والشروح">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share.jpg"><style>
+<meta property="og:image:alt" content="لقطتان من التطبيق مع مميزاته: الكتب الستة والتحقق من الحديث وشجرة الرواة">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-2.jpg"><style>
 .shLib,.shBtns{margin:.9rem 0;border-radius:20px;font:inherit;text-align:start;line-height:1.65}
 .shLib{padding:1rem;background:#549d8916;border:1px solid #549d8930}
 .shLib summary{cursor:pointer;font-weight:700}.shLib p,.shLib small{display:block;font-size:.88rem;opacity:.76}
@@ -973,7 +973,7 @@ const related={"bukhari":{"2":10840,"3":66303,"4":66304,"6":6179,"10":10101,"12"
 function cleanPhrase(t){return normalizeAr(t.replace(/[\u200b-\u200f\u202a-\u202e]/g,"").replace(/[^\u0621-\u063a\u0641-\u064a\sً-ٰٟـٱ]/g," "))}
 function badrUrl(i){return "https://d1.islamhouse.com/data/ar/ih_sounds/chain_02/shar7-40-nawaweya-al-badr/ar-"+lessons[i][0]+"-shar7-40-nawaweya-al-badr.mp3"}
 function lecture(i){
- return '<section class="glass-soft pad" style="margin:12px 0"><b>شرح الشيخ عبد الرزاق البدر</b><p class="small">'+esc(lessons[i][1])+'</p><audio controls preload="none" style="width:100%" src="'+badrUrl(i)+'"></audio><div class="tools2">'+refLink(badrUrl(i),"فتح MP3")+refLink("https://islamhouse.com/ar/audios/2837387/","إسلام هاوس")+'</div></section>'
+ return '<section class="glass-soft pad listenBox" style="margin:12px 0"><b>شرح الشيخ عبد الرزاق البدر</b><p class="small">'+esc(lessons[i][1])+'</p><audio controls preload="none" style="width:100%" src="'+badrUrl(i)+'"></audio><div class="tools2">'+SKIPS+refLink(badrUrl(i),"فتح MP3")+refLink("https://islamhouse.com/ar/audios/2837387/","إسلام هاوس")+'</div></section>'
 }
 let chosenLesson=0;
 function soundsPage(){
@@ -999,11 +999,22 @@ function playWords(b,t){
  if(!b.parentElement.nextElementSibling?.classList.contains("voicePick"))b.parentElement.after(VoiceKit.picker());
  VoiceKit.speak(t,{end:()=>{if(job===speaking)shutAudio()},fail:()=>{if(job===speaking){shutAudio();notice("تعذّرت القراءة. تأكد من تثبيت صوت عربي على جهازك.")}}})
 }
+/* قراءة بشرية لصحيح البخاري، ملف لكل حديث: archive.org/details/Sahih_Bukhari_Hadith */
+const RECORDED={"shift":[[63,1],[127,0],[538,-1],[582,0],[754,-1],[775,0],[1156,-3],[1166,-4],[1172,0]],"skip":[127,128,129,535,536,537,581,582,583,754,755,958,959,960,961,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1172,1173],"max":7563};
+function recording(h){
+ const n=h.num,a=RECORDED;if(h.book!=="bukhari"||n!==Math.floor(n)||n<1||n>a.max||a.skip.includes(n))return "";
+ let d=0;for(const [k,s] of a.shift)if(n>=k)d=s;
+ return "https://archive.org/download/Sahih_Bukhari_Hadith/"+String(n+d).padStart(4,"0")+".mp3"
+}
+const SKIPS='<button type="button" class="chip" data-jump="-10">↺ تأخير ١٠ ث</button><button type="button" class="chip" data-jump="10">تقديم ١٠ ث ↻</button>';
+document.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const a=b.closest(".listenBox").querySelector("audio");if(isFinite(a.duration))a.currentTime=Math.max(0,Math.min(a.duration,a.currentTime+Number(b.dataset.jump)))});
+document.addEventListener("error",e=>{const x=e.target.tagName==="AUDIO"&&e.target.closest(".listenBox[data-rec]");if(x&&e.target.error){x.innerHTML='<p class="small dim">تعذّر التسجيل. استخدم صوت الجهاز.</p><div class="tools2">'+sayButton("hadith","قراءة بصوت الجهاز")+'</div>'}},true);
 function listenRow(h){
  const t=" "+cleanPhrase(h.text)+" ";
  const clip=["إنما الأعمال بالنيات","الإسلام أن تشهد أن لا إله إلا الله",null,null,null,"بني الإسلام على خمس","إن أحدكم يجمع خلقه","من أحدث في أمرنا هذا ما ليس منه","إن الحلال بين","الدين النصيحة","أمرت أن أقاتل الناس حتى يشهدوا","إن الله طيب لا يقبل إلا طيبا","دع ما يريبك إلى ما لا يريبك","لا يحل دم امرئ مسلم إلا بإحدى ثلاث","فليقل خيرا أو ليصمت","لا تغضب","إن الله كتب الإحسان على كل شيء","يا غلام إني أعلمك كلمات","إن مما أدرك الناس من كلام النبوة","الطهور شطر الإيمان","يا عبادي إني حرمت الظلم",null,"البر حسن الخلق",null,null,null,"ازهد في الدنيا يحبك الله","من رأى منكم منكرا فليغيره","من نفس عن مؤمن كربة","إن الله كتب الحسنات والسيئات","من عادى لي وليا",null,null,"ألحقوا الفرائض بأهلها","كل مسكر حرام","أربع من كن فيه كان منافقا"].findIndex(w=>w&&t.includes(" "+cleanPhrase(w)+" "));
  const ref=related[h.book]?.[h.num]||({"bukhari:1":4560,"bukhari:8":65000,"bukhari:13":66520,"bukhari:6018":5437,"bukhari:6116":4709})[h.book+":"+h.num];
- return '<div class="tools2">'+sayButton("hadith","استمع للحديث بصوت الجهاز")+(ref?'<button class="btn-accent" type="button" data-exp="'+ref+'">شرح الموسوعة</button>':'')+'</div><div class="henc"></div>'+
+ const rec=recording(h);
+ return (rec?'<div class="listenBox" data-rec="1"><b class="small">استمع للحديث</b> <span class="dim small">· قراءة مسجلة، Internet Archive</span><audio controls preload="none" src="'+rec+'" aria-label="تسجيل الحديث"></audio><div class="tools2">'+SKIPS+'</div></div>':'')+'<div class="tools2">'+(rec?'':sayButton("hadith","استمع للحديث بصوت الجهاز"))+(ref?'<button class="btn-accent" type="button" data-exp="'+ref+'">شرح الموسوعة</button>':'')+'</div><div class="henc"></div>'+
  (clip>=0?'<details class="glass-soft pad"><summary style="cursor:pointer">شرح صوتي مرتبط بعبارة من الحديث</summary>'+lecture(clip)+'</details>':'')
 }
 document.addEventListener("click",async e=>{
