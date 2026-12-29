@@ -306,7 +306,7 @@ textarea.input-glass{resize:vertical}
   body{background:#fff;color:#000}.wrap{padding-bottom:24px}}
 .listenBox audio{display:block;width:100%;margin:8px 0}</style>
 <style>
-.coverHero{text-align:center;padding:14px 0 4px;color:var(--accent)}.coverOrn{width:92px;height:92px;color:var(--gold)}.coverHero h1{font-size:clamp(34px,8vw,48px);line-height:1.35;margin:8px 0 0}.coverHero p{color:var(--dim);margin:2px 0 0}
+.coverHero{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:6px 0 4px}.coverOrn{grid-row:span 2;width:56px;height:56px;padding:4px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#239a62,#0f5a36)}.coverHero h1{font-size:clamp(26px,7vw,38px);line-height:1.35;margin:0;color:var(--accent)}.coverHero p{color:var(--dim);margin:0}
 .coverSearch{margin:16px auto!important}
 .coverGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(min-width:760px){.coverGrid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
 .coverTile{display:flex;flex-direction:column;align-items:flex-start;text-align:start;gap:3px;padding:16px;min-height:132px;transition:transform .25s var(--spring)}.coverTile:active{transform:scale(.97)}
@@ -329,11 +329,11 @@ textarea.input-glass{resize:vertical}
 <meta property="og:type" content="website"><meta property="og:site_name" content="واحة الحديث"><meta property="og:image:type" content="image/jpeg">
 <meta property="og:url" content="https://mostafaelqaseir.github.io/wahat-al-hadith/">
 <meta property="og:locale" content="ar_SA">
-<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-2.jpg">
+<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="لقطتان من التطبيق مع مميزاته: الكتب الستة والتحقق من الحديث وشجرة الرواة">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-2.jpg"><style>
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share-3.jpg"><style>
 .shLib,.shBtns{margin:.9rem 0;border-radius:20px;font:inherit;text-align:start;line-height:1.65}
 .shLib{padding:1rem;background:#549d8916;border:1px solid #549d8930}
 .shLib summary{cursor:pointer;font-weight:700}.shLib p,.shLib small{display:block;font-size:.88rem;opacity:.76}
@@ -342,7 +342,35 @@ textarea.input-glass{resize:vertical}
 .shLib a{display:block;border-top:1px solid #849d9355;padding:.75rem 0;text-decoration:none;color:inherit}.shLib output{display:block;margin:.6rem 0}
 .shBtns{display:flex;gap:.4rem;font-size:.9rem}
 </style><script src="assets/library.js" defer></script><script src="assets/voice.js"></script><style>.voicePick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.voicePick select{font:inherit;font-size:14px;min-height:44px;max-width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));color:var(--text);padding:6px 10px}</style></head>
+<link rel="preload" href="assets/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Amiri Quran";src:url(assets/fonts/amiri-quran.woff2) format("woff2");font-display:swap}
+/* البوابة: يُكتب الاسم ثم تنفتح الصفحتان على التطبيق */
+#gate{position:fixed;inset:0;z-index:999;perspective:1500px;color:#fbf7ec;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gate .lf{position:absolute;inset-block:0;width:50.2%;background:linear-gradient(100deg,#157347,#0a3a24);transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+#gate .lf.r{right:0;transform-origin:100% 50%;background:linear-gradient(260deg,#157347,#0a3a24)}#gate .lf.l{left:0;transform-origin:0 50%}
+#gate .lf svg{position:absolute;inset-block:0;height:100%;width:100%}#gate .lf.l svg{transform:scaleX(-1)}
+#gate .lf path{fill:none;stroke:#bfe3d6;stroke-opacity:.34;stroke-width:1.300;vector-effect:non-scaling-stroke}#gate .lf svg{animation:gDraw 1.6s cubic-bezier(.4,0,.2,1) backwards}
+#gate .lf::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000,#0006);opacity:0}
+#gate .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
+#gate .mk0{width:74px;height:74px;animation:gRise .9s .1s cubic-bezier(.2,.8,.2,1) backwards}
+#gate .nm{position:relative;font:400 clamp(2.1rem,9.500vw,4rem)/1.9 "Amiri Quran","Geeza Pro","Noto Naskh Arabic",serif;white-space:nowrap;padding:0 .3em}
+#gate .nm span{display:block;-webkit-mask:linear-gradient(to left,#000 47%,#0000 53%) 0 0/220% 100% no-repeat;mask:linear-gradient(to left,#000 47%,#0000 53%) 0 0/220% 100% no-repeat;animation:gWrite 1.7s .55s cubic-bezier(.45,.1,.4,1) both}
+#gate .nm::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 18px 7px #d8fff0b0;animation:gPen 1.7s .55s cubic-bezier(.45,.1,.4,1) both}
+#gate small{font:500 1rem/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;color:#cfe6dd;animation:gRise .6s 1.900s backwards}
+#gate.open .in{opacity:0;transform:scale(1.06);transition:.38s}#gate.open .lf.r{transform:rotateY(108deg)}#gate.open .lf.l{transform:rotateY(-108deg)}
+#gate.open .lf{transition:transform 1.150s .22s cubic-bezier(.6,.02,.25,1)}#gate.open .lf::after{opacity:1;transition:opacity 1s .22s}
+#gate.open{pointer-events:none}
+@keyframes gDraw{from{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}@keyframes gRise{from{opacity:0;transform:translateY(16px) scale(.94)}}
+@keyframes gWrite{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+@keyframes gPen{0%{right:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{right:100%;opacity:0}}
+body.arrive #app{animation:gArrive 1.200s .2s cubic-bezier(.2,.75,.2,1) backwards}@keyframes gArrive{from{opacity:.2;transform:scale(.93)}}
+</style>
 <body>
+<div id="gate" role="img" aria-label="واحة الحديث"><div class="lf l"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 26C24 42 72 52 74 92V200"/><path d="M0 34C20 48 63 57 65 94V200"/><path d="M0 12C36 30 86 44 88 90V200"/></svg></div><div class="lf r"><svg viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 26C24 42 72 52 74 92V200"/><path d="M0 34C20 48 63 57 65 94V200"/><path d="M0 12C36 30 86 44 88 90V200"/></svg></div><div class="in"><svg class="mk0" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.200" stroke-linecap="round"><path d="M18 46C18 28 31 17 49 14.500c-1 19-11.500 31-28 31"/><path d="M18 46c5-13 14-22 26-27"/></g></svg><div class="nm"><span>واحة الحديث</span></div><small>الكتب الستة ورواتها</small></div></div>
+<script>(()=>{const g=document.getElementById('gate');let ok=true;try{ok=!sessionStorage.getItem('gate')&&(true);sessionStorage.setItem('gate','1')}catch{}
+if(!ok||location.hash.length>2||matchMedia('(prefers-reduced-motion:reduce)').matches)return g.remove();
+let done;const open=()=>{if(done)return;done=1;document.body.classList.add('arrive');g.classList.add('open');setTimeout(()=>{g.remove();document.body.classList.remove('arrive')},1500)};
+g.onclick=open;addEventListener('keydown',open,{once:true});setTimeout(open,2500)})()</script>
+
 <div id="app" class="fx-on"></div>
 <script>
 "use strict";
@@ -1738,7 +1766,7 @@ var COVER=[
  ["discover","اكتشف الأسانيد","أرقام وأقطاب الرواية"],["quiz","اختبر نفسك","أسئلة على الرواة"]];
 function coverHtml(){
  const now=new Date(),daily=dailyPool[now.getDay()];
- return '<div class="space-y"><section class="coverHero"><svg class="coverOrn" viewBox="-60 -60 120 120" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="-32" y="-32" width="64" height="64"/><rect x="-32" y="-32" width="64" height="64" transform="rotate(45)"/><circle r="20"/><circle r="52" stroke-dasharray="1 5"/><path d="M-10 9C-10-4-2-12 11-13c0 14-7 22-18 22M-10 12C-6 4 0-2 6-6"/></svg>'+
+ return '<div class="space-y"><section class="coverHero"><svg class="coverOrn" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.200" stroke-linecap="round"><path d="M18 46C18 28 31 17 49 14.500c-1 19-11.500 31-28 31"/><path d="M18 46c5-13 14-22 26-27"/></g></svg>'+
  '<h1>واحة الحديث</h1><p>الكتب الستة ورواتها، من النص إلى السند</p></section>'+
  '<form data-form="sheet-search" class="frontSearch coverSearch"><input aria-label="بحث في الكتب الستة" id="front-q" placeholder="ابحث بعبارة من الحديث…" class="input-glass"><button class="btn-accent" type="submit">بحث</button></form>'+
  (validRef(lastReadKey)?'<div class="tools2">'+btn("read","تابع القراءة · "+refName(lastReadKey),lastReadKey)+'</div>':'')+
