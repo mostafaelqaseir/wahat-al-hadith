@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="واحة الحديث — الكتب الستة: شبكة تفاعلية لرواة وأحاديث الكتب الستة، مدارات وشجرة رواية وتراجم من تقريب التهذيب. نسخة ثابتة بتصميم Apple (Liquid Glass) قابلة للنشر على GitHub Pages.">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b7a4d'/%3E%3Cpath d='M28 72C28 44 48 26 76 22c-2 30-18 48-44 48' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M28 72c8-20 22-34 40-42' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>واحة الحديث — الكتب الستة</title>
 <style>
@@ -316,7 +316,25 @@ textarea.input-glass{resize:vertical}
 .bigViz{width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;margin:0!important;position:fixed!important;inset:0;z-index:1000;background:var(--bg)!important;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;overflow:auto;border-radius:0}.bigViz .tools2{justify-content:center}.bigViz .chip{padding-inline:9px}body:has(.bigViz){overflow:hidden}
 @media(min-width:960px){#pairBar{bottom:18px}.frontSearch{max-width:760px}}
 </style>
-</head>
+<meta name="description" content="ابحث في الكتب الستة، وتتبّع الإسناد وشجرة الرواة، واستمع إلى شروح مختارة.">
+<meta property="og:title" content="واحة الحديث">
+<meta property="og:description" content="ابحث في الكتب الستة، وتتبّع الإسناد وشجرة الرواة، واستمع إلى شروح مختارة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mostafaelqaseir.github.io/wahat-al-hadith/">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="واحة الحديث • الكتب الستة • شجرة الرواة والشروح">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mostafaelqaseir.github.io/wahat-al-hadith/assets/share.jpg"><style>
+.shLib,.shBtns{margin:.9rem 0;border-radius:20px;font:inherit;text-align:start;line-height:1.65}
+.shLib{padding:1rem;background:#549d8916;border:1px solid #549d8930}
+.shLib summary{cursor:pointer;font-weight:700}.shLib p,.shLib small{display:block;font-size:.88rem;opacity:.76}
+.shLib :is(select,input,button),.shBtns>*{box-sizing:border-box;max-width:100%;width:100%;background:#4d9d8820;border:0;border-radius:13px;padding:.75rem;color:inherit;font:inherit;margin:.25rem 0;cursor:pointer;text-decoration:none;text-align:center}
+.shLib input{background:transparent;border:1px solid #87989080;text-align:start;cursor:text}.shLib option{background:white;color:#123}
+.shLib a{display:block;border-top:1px solid #849d9355;padding:.75rem 0;text-decoration:none;color:inherit}.shLib output{display:block;margin:.6rem 0}
+.shBtns{display:flex;gap:.4rem;font-size:.9rem}
+</style><script src="assets/library.js" defer></script></head>
 <body>
 <div id="app" class="fx-on"></div>
 <script>
@@ -1708,7 +1726,7 @@ function homeHtml(){
  const now=new Date(),daily=dailyPool[now.getDay()];
  html+='<section class="front"><div class="frontHead"><div><h1>واحة الحديث</h1><p>الكتب الستة ورواتها</p></div><button class="chip" data-action="go" data-tab="library">'+icon("library",18)+' مكتبتي <span class="favCount">'+arNum(shelf.size)+'</span></button></div>'+
  '<form data-form="sheet-search" class="frontSearch"><input aria-label="بحث في الكتب الستة" id="front-q" placeholder="ابحث بعبارة من الحديث…" class="input-glass"><button class="btn-accent" type="submit">بحث</button></form>'+
- '<details class="mt glass"><summary>مكتبة المتون · مصطلح الحديث</summary><small>مقتطفات للمشاركة · القراءة والاستماع يفتحان موقع المصدر</small><article><small>مصطلح الحديث · البيقوني</small><h3>المنظومة البيقونية</h3><p>أبدأ بالحمد مصليًا على<br>محمد خير نبي أرسلا</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2832483/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/2842941/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><article><small>مصطلح الحديث · ابن حجر العسقلاني</small><h3>نخبة الفكر</h3><p>الخبر إما أن يكون له طرق بلا عدد معين،<br>أو مع حصر بما فوق الاثنين،<br>أو بهما، أو بواحد.</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2829022/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/4438/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><a href="https://shamela.ws/search" target="_blank" rel="noopener">البحث في المكتبة الشاملة ↗</a></details><div class="tools2"><button class="chip" data-action="go" data-tab="books">الكتب الستة</button><button class="chip" data-action="go" data-tab="network">شجرة الرواة</button><button class="chip" data-action="go" data-tab="fath">فتح الباري</button><button class="chip" data-action="go" data-tab="sounds">الشروح الصوتية</button></div>'+
+ '<details class="shLib"><summary>المكتبة الشاملة · علوم الحديث</summary><section></section></details><div class="shBtns"><button type="button" data-appshare>مشاركة التطبيق</button><a href="https://mostafaelqaseir.github.io/wahat-al-ulum/">واحة العلوم الإسلامية</a></div><details class="mt glass"><summary>مكتبة المتون · مصطلح الحديث</summary><small>مقتطفات للمشاركة · القراءة والاستماع يفتحان موقع المصدر</small><article><small>مصطلح الحديث · البيقوني</small><h3>المنظومة البيقونية</h3><p>أبدأ بالحمد مصليًا على<br>محمد خير نبي أرسلا</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2832483/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/2842941/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><article><small>مصطلح الحديث · ابن حجر العسقلاني</small><h3>نخبة الفكر</h3><p>الخبر إما أن يكون له طرق بلا عدد معين،<br>أو مع حصر بما فوق الاثنين،<br>أو بهما، أو بواحد.</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2829022/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/4438/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><a href="https://shamela.ws/search" target="_blank" rel="noopener">البحث في المكتبة الشاملة ↗</a></details><div class="tools2"><button class="chip" data-action="go" data-tab="books">الكتب الستة</button><button class="chip" data-action="go" data-tab="network">شجرة الرواة</button><button class="chip" data-action="go" data-tab="fath">فتح الباري</button><button class="chip" data-action="go" data-tab="sounds">الشروح الصوتية</button></div>'+
  (validRef(lastReadKey)?btn("read","تابع القراءة · "+refName(lastReadKey),lastReadKey):"")+'</section>';
  html+='<section class="today"><div class="dayHead"><b>حديث اليوم</b><span>'+now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})+'</span></div>'+hadithCard(daily)+'</section>';
  html+=disclaimer(true);
