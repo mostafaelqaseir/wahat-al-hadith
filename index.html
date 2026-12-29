@@ -341,7 +341,7 @@ textarea.input-glass{resize:vertical}
 .shLib input{background:transparent;border:1px solid #87989080;text-align:start;cursor:text}.shLib option{background:white;color:#123}
 .shLib a{display:block;border-top:1px solid #849d9355;padding:.75rem 0;text-decoration:none;color:inherit}.shLib output{display:block;margin:.6rem 0}
 .shBtns{display:flex;gap:.4rem;font-size:.9rem}
-</style><script src="assets/library.js" defer></script><script src="assets/voice.js"></script><style>.voicePick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.voicePick select{font:inherit;font-size:14px;min-height:44px;max-width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));color:var(--text);padding:6px 10px}</style></head>
+</style><script src="assets/library.js" defer></script><script src="assets/voice.js"></script><script src="assets/card.js"></script><style>.voicePick{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.voicePick select{font:inherit;font-size:14px;min-height:44px;max-width:100%;border-radius:12px;border:1px solid var(--border);background:var(--surface-solid,var(--surface));color:var(--text);padding:6px 10px}</style></head>
 <link rel="preload" href="assets/fonts/amiri-quran.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Amiri Quran";src:url(assets/fonts/amiri-quran.woff2) format("woff2");font-display:swap}
 /* البوابة: يُكتب الاسم ثم تنفتح الصفحتان على التطبيق */
 #gate{position:fixed;inset:0;z-index:999;perspective:1500px;color:#fbf7ec;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1021,8 +1021,6 @@ function sayButton(mode,label){
 }
 function playWords(b,t){
  const same=speaking?.b===b;shutAudio();if(same)return;
- const synth=window.speechSynthesis;
- if(!synth||!window.SpeechSynthesisUtterance)return notice("جهازك لا يدعم قراءة النص. جرّب الشروح الصوتية.");
  const job=speaking={b,label:b.textContent};b.textContent="■ إيقاف القراءة";b.setAttribute("aria-pressed","true");
  if(!b.parentElement.nextElementSibling?.classList.contains("voicePick"))b.parentElement.after(VoiceKit.picker());
  VoiceKit.speak(t,{end:()=>{if(job===speaking)shutAudio()},fail:()=>{if(job===speaking){shutAudio();notice("تعذّرت القراءة. تأكد من تثبيت صوت عربي على جهازك.")}}})
@@ -1036,13 +1034,13 @@ function recording(h){
 }
 const SKIPS='<button type="button" class="chip" data-jump="-10">↺ تأخير ١٠ ث</button><button type="button" class="chip" data-jump="10">تقديم ١٠ ث ↻</button>';
 document.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const a=b.closest(".listenBox").querySelector("audio");if(isFinite(a.duration))a.currentTime=Math.max(0,Math.min(a.duration,a.currentTime+Number(b.dataset.jump)))});
-document.addEventListener("error",e=>{const x=e.target.tagName==="AUDIO"&&e.target.closest(".listenBox[data-rec]");if(x&&e.target.error){x.innerHTML='<p class="small dim">تعذّر التسجيل. استخدم صوت الجهاز.</p><div class="tools2">'+sayButton("hadith","قراءة بصوت الجهاز")+'</div>'}},true);
+document.addEventListener("error",e=>{const x=e.target.tagName==="AUDIO"&&e.target.closest(".listenBox[data-rec]");if(x&&e.target.error){x.innerHTML='<p class="small dim">تعذّر التسجيل. استخدم القراءة الآلية.</p><div class="tools2">'+sayButton("hadith","قراءة آلية")+'</div>'}},true);
 function listenRow(h){
  const t=" "+cleanPhrase(h.text)+" ";
  const clip=["إنما الأعمال بالنيات","الإسلام أن تشهد أن لا إله إلا الله",null,null,null,"بني الإسلام على خمس","إن أحدكم يجمع خلقه","من أحدث في أمرنا هذا ما ليس منه","إن الحلال بين","الدين النصيحة","أمرت أن أقاتل الناس حتى يشهدوا","إن الله طيب لا يقبل إلا طيبا","دع ما يريبك إلى ما لا يريبك","لا يحل دم امرئ مسلم إلا بإحدى ثلاث","فليقل خيرا أو ليصمت","لا تغضب","إن الله كتب الإحسان على كل شيء","يا غلام إني أعلمك كلمات","إن مما أدرك الناس من كلام النبوة","الطهور شطر الإيمان","يا عبادي إني حرمت الظلم",null,"البر حسن الخلق",null,null,null,"ازهد في الدنيا يحبك الله","من رأى منكم منكرا فليغيره","من نفس عن مؤمن كربة","إن الله كتب الحسنات والسيئات","من عادى لي وليا",null,null,"ألحقوا الفرائض بأهلها","كل مسكر حرام","أربع من كن فيه كان منافقا"].findIndex(w=>w&&t.includes(" "+cleanPhrase(w)+" "));
  const ref=related[h.book]?.[h.num]||({"bukhari:1":4560,"bukhari:8":65000,"bukhari:13":66520,"bukhari:6018":5437,"bukhari:6116":4709})[h.book+":"+h.num];
  const rec=recording(h);
- return (rec?'<div class="listenBox" data-rec="1"><b class="small">استمع للحديث</b> <span class="dim small">· قراءة مسجلة، Internet Archive</span><audio controls preload="none" src="'+rec+'" aria-label="تسجيل الحديث"></audio><div class="tools2">'+SKIPS+'</div></div>':'')+'<div class="tools2">'+(rec?'':sayButton("hadith","استمع للحديث بصوت الجهاز"))+(ref?'<button class="btn-accent" type="button" data-exp="'+ref+'">شرح الموسوعة</button>':'')+'</div><div class="henc"></div>'+
+ return (rec?'<div class="listenBox" data-rec="1"><b class="small">استمع للحديث</b> <span class="dim small">· قراءة مسجلة، Internet Archive</span><audio controls preload="none" src="'+rec+'" aria-label="تسجيل الحديث"></audio><div class="tools2">'+SKIPS+'</div></div>':'')+'<div class="tools2">'+(rec?'':sayButton("hadith","قراءة آلية للحديث"))+(ref?'<button class="btn-accent" type="button" data-exp="'+ref+'">شرح الموسوعة</button>':'')+'</div><div class="henc"></div>'+
  (clip>=0?'<details class="glass-soft pad"><summary style="cursor:pointer">شرح صوتي مرتبط بعبارة من الحديث</summary>'+lecture(clip)+'</details>':'')
 }
 document.addEventListener("click",async e=>{
@@ -1059,7 +1057,7 @@ document.addEventListener("click",async e=>{
   const r=await fetch("https://hadeethenc.com/api/v1/hadeeths/one/?language=ar&id="+id,window.AbortSignal?.timeout?{signal:AbortSignal.timeout(16000)}:{});
   if(!r.ok)throw Error();
   const data=await r.json();if(String(data.id)!==id||!data.explanation||!data.hadeeth)throw Error();
-  box.innerHTML='<div class="glass-soft pad" style="margin-bottom:12px"><b>شرح من موسوعة الأحاديث النبوية</b><p class="small dim">ارتباط مقترح باللفظ. قارِن رواية الموسوعة بنص الكتاب أعلاه قبل اعتماد الشرح.</p><p class="font-hadith">'+esc(data.hadeeth)+'</p>'+sayButton("full","استمع للشرح بصوت الجهاز")+'<p class="commentary" style="white-space:pre-line;line-height:2">'+esc(data.explanation)+'</p>'+source+'</div>';
+  box.innerHTML='<div class="glass-soft pad" style="margin-bottom:12px"><b>شرح من موسوعة الأحاديث النبوية</b><p class="small dim">ارتباط مقترح باللفظ. قارِن رواية الموسوعة بنص الكتاب أعلاه قبل اعتماد الشرح.</p><p class="font-hadith">'+esc(data.hadeeth)+'</p>'+sayButton("full","قراءة آلية للشرح")+'<p class="commentary" style="white-space:pre-line;line-height:2">'+esc(data.explanation)+'</p>'+source+'</div>';
   b.textContent="إخفاء الشرح"
  }catch{box.innerHTML='<p>تعذّر تحميل الشرح. افتح المصدر مباشرة.</p>'+source}
  finally{b.disabled=false}
@@ -1078,7 +1076,7 @@ function explanation(h){
  ["من غدا إلى المسجد أو راح",5436,"يبشّر الحديث من يقصد المسجد بكرامة وضيافة في الجنة تتجدد مع ذهابه."]
  ].find(e=>t.includes(normalizeAr(e[0])));
  return '<details class="glass-soft pad" style="margin-top:12px"><summary style="cursor:pointer;font-weight:650">'+(entry?"شرح مختصر لمعنى العبارة":"مصادر الشرح")+'</summary>'+
- (entry?'<p>«'+esc(entry[0])+'»</p><p>'+entry[2]+'</p>'+sayButton('brief','استمع للشرح المختصر بصوت الجهاز')+'<p class="dim small">توضيح للعبارة المطابقة فقط، وقد يختلف لفظ الرواية. راجع النص والتخريج في المصدر.</p>'+refLink("https://hadeethenc.com/ar/browse/hadith/"+entry[1],"موسوعة الأحاديث النبوية"):'<p>لا يوجد شرح مطابق مضمّن. ابحث بجزء من المتن في المصدر وتحقّق من الرواية.</p>'+refLink("https://hadeethenc.com/ar/home","موسوعة الأحاديث النبوية"))+
+ (entry?'<p>«'+esc(entry[0])+'»</p><p>'+entry[2]+'</p>'+sayButton('brief','قراءة آلية للشرح المختصر')+'<p class="dim small">توضيح للعبارة المطابقة فقط، وقد يختلف لفظ الرواية. راجع النص والتخريج في المصدر.</p>'+refLink("https://hadeethenc.com/ar/browse/hadith/"+entry[1],"موسوعة الأحاديث النبوية"):'<p>لا يوجد شرح مطابق مضمّن. ابحث بجزء من المتن في المصدر وتحقّق من الرواية.</p>'+refLink("https://hadeethenc.com/ar/home","موسوعة الأحاديث النبوية"))+
  (h.book==="bukhari"?'<button type="button" class="chip" data-action="go" data-tab="fath">فتح الباري · الفهرس</button>':'')+'</details>';
 }
 function journey(book,num){
@@ -1144,7 +1142,7 @@ function showRef(key){
 function btn(op,title,k=""){return '<button type="button" class="chip" data-op="'+op+'" data-ref="'+k+'">'+title+'</button>'}
 function toolsRow(h,key){
  records.set(key,h);
- return '<div class="tools2">'+btn("save",shelf.has(key)?"★ محفوظ":"☆ حفظ",key)+btn("share","مشاركة",key)+btn("copy","نسخ",key)+btn("compare",pair.includes(key)?"✓ للمقارنة":"قارن",key)+
+ return '<div class="tools2">'+btn("save",shelf.has(key)?"★ محفوظ":"☆ حفظ",key)+btn("share","مشاركة كبطاقة",key)+btn("copy","نسخ",key)+btn("compare",pair.includes(key)?"✓ للمقارنة":"قارن",key)+
  '<details><summary>المزيد</summary><div class="tools2">'+btn("read","فتح منفردًا",key)+btn("note","ملاحظة",key)+btn("mark","تابع من هنا",key)+btn("sizeUp","تكبير الخط")+btn("sizeDown","تصغير الخط")+btn("marks","تبديل التشكيل")+'</div></details></div>'
 }
 function refreshTools(){
@@ -1201,8 +1199,7 @@ document.addEventListener("click",async e=>{
   d.querySelector("#keepNote").onclick=()=>{shelf.set(k,{key:k,note:t.value});d.close();if(persist())notice("حُفظت الملاحظة");if(state.tab==="library")render(false);refreshTools()};break}
  case "backup":downloadText("waha-library.json",JSON.stringify([...shelf.values()],null,2));break;
  case "share":
-  if(navigator.share){try{await navigator.share({title:refName(k),url:directUrl(k)});break}catch(err){if(err.name==="AbortError")break}}
-  clip(directUrl(k));break;
+  ShareCard.open({kind:"hadith",text:h.text,ref:refName(k),app:"واحة الحديث",mark:"leaf",link:directUrl(k)});break;
  case "copy":clip(h.text+"\n"+refName(k)+" · ترقيم واحة الحديث\n"+directUrl(k));break;
  case "compare":
   if(pair.includes(k))pair=pair.filter(x=>x!==k);else if(pair.length<2)pair.push(k);else return notice("ألغِ المقارنة الحالية لاختيار حديث آخر");
