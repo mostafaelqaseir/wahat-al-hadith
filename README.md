@@ -21,7 +21,7 @@
 - **تراجم الرواة**: من تقريب التهذيب، مع الشيوخ والتلاميذ والأحاديث والدرجات.
 - **تحقّق من حديث** وقسم **الضعيف والموضوع** و**مصطلح الحديث** و**اختبر نفسك**.
 - **بحث وفلاتر** عبر الكتب والرواة والأحاديث، وقسم **المصادر والمنهجية**.
-- **تصميم صاحب المشروع الأصلي**: جلاسمورفيزم وثيمات متعددة وبطاقات مكدسة وعدّادات وشريط جانبي عائم ومفتاح إيقاف المؤثرات، عربي RTL كامل.
+- **تصميم Apple**: Liquid Glass فاتح افتراضيًا، شريط تبويبات سفلي زجاجي عائم وأوراق سفلية على الجوال وشريط جانبي زجاجي على الشاشات الواسعة، مظهر فاتح/داكن/النظام، عربي RTL كامل.
 
 > تنبيه منهجي: استخراج الأسانيد آلي غير مراجع من متخصص، فلا يُعتمد عليه وحده في نقل حديث أو الحكم عليه.
 
@@ -52,7 +52,7 @@
 - **Narrator biographies** from *Taqrib al-Tahdhib*, with teachers, students, hadiths, and grades.
 - **Verify a hadith**, **weak & fabricated**, **hadith terminology**, and a **quiz** section.
 - **Search and filters** across books, narrators, and hadiths, plus a **sources & methodology** section.
-- **The owner's original design**: glassmorphism, multiple themes, stacked cards, animated counters, a floating sidebar, and an effects-off switch, in full Arabic RTL.
+- **Apple design**: light-first Liquid Glass, a floating glass tab bar and bottom sheets on mobile, a glass sidebar on wide screens, light/dark/system appearance, in full Arabic RTL.
 
 > Methodological note: isnad extraction is automated and not specialist-reviewed; do not rely on it alone to transmit or judge a hadith.
 

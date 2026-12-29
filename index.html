@@ -1,231 +1,309 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-appearance="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="description" content="واحة الحديث — الكتب الستة: شبكة تفاعلية لرواة وأحاديث الكتب الستة، مدارات وشجرة رواية وتراجم من تقريب التهذيب. نسخة ثابتة قابلة للنشر على GitHub Pages.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230b1022'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23f6cd73'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="واحة الحديث — الكتب الستة: شبكة تفاعلية لرواة وأحاديث الكتب الستة، مدارات وشجرة رواية وتراجم من تقريب التهذيب. نسخة ثابتة بتصميم Apple (Liquid Glass) قابلة للنشر على GitHub Pages.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231b7a4d'/%3E%3Cpath d='M28 72C28 44 48 26 76 22c-2 30-18 48-44 48' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M28 72c8-20 22-34 40-42' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>واحة الحديث — الكتب الستة</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
+/* واحة الحديث — نسخة GitHub بتصميم Apple
+   نظام تصميم وفق Apple Human Interface Guidelines وLiquid Glass:
+   - فاتح أولًا بخلفيات مجمّعة هادئة، وداكن عند اختيار المستخدم أو النظام.
+   - الزجاج السائل للطبقة الوظيفية العائمة فقط (شريط التبويبات، الشريط
+     الجانبي، الأوراق السفلية، شريط التنقل) لا لطبقة المحتوى.
+   - ألوان دلالية على طريقة نظام Apple ولون تمييز واحد، وخط نظام Apple
+     (SF Pro وما يقابله عربيًا) دون أي خطوط خارجية. */
 :root{
+  color-scheme:light;
+  --bg:#f2f2f7;--bg2:#f2f2f7;
+  --surface:#ffffff;--surface2:rgba(120,120,128,.12);
+  --fill:rgba(120,120,128,.12);--fill-strong:rgba(120,120,128,.2);
+  --text:#000000;--dim:#5c5c63;
+  --border:rgba(60,60,67,.16);--hairline:rgba(60,60,67,.14);
+  --accent:#1b7a4d;--accent2:#a97b0f;--on-accent:#ffffff;--gold:#a97b0f;
+  --red:#d70015;--orange:#c93400;--green:#248a3d;
+  --glass-bg:rgba(249,249,251,.72);--glass-border:rgba(255,255,255,.65);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.7);
+  --scrim:rgba(0,0,0,.32);
+  --radius:18px;--spring:cubic-bezier(.32,.72,.24,1);
+}
+:root[data-appearance="dark"]{
   color-scheme:dark;
-  --bg:#070d1f;--bg2:#0b1022;
-  --surface:rgba(255,255,255,.055);--surface2:rgba(255,255,255,.10);
-  --text:#f2ecdc;--dim:#b9b4a3;--border:rgba(246,205,115,.24);
-  --accent:#f6cd73;--accent2:#7fe0b4;--on-accent:#1d1604;
-  --radius:18px;--glass-blur:18px;--glow:rgba(246,205,115,.35);
+  --bg:#000000;--bg2:#000000;
+  --surface:#1c1c1e;--surface2:rgba(120,120,128,.24);
+  --fill:rgba(120,120,128,.24);--fill-strong:rgba(120,120,128,.36);
+  --text:#ffffff;--dim:#aeaeb2;
+  --border:rgba(84,84,88,.5);--hairline:rgba(84,84,88,.42);
+  --accent:#30d158;--accent2:#ffd60a;--on-accent:#062b14;--gold:#ffd60a;
+  --red:#ff453a;--orange:#ff9f0a;--green:#30d158;
+  --glass-bg:rgba(28,28,30,.68);--glass-border:rgba(255,255,255,.16);
+  --glass-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+  --scrim:rgba(0,0,0,.55);
+}
+@media (prefers-color-scheme:dark){
+  :root[data-appearance="system"]{
+    color-scheme:dark;
+    --bg:#000000;--bg2:#000000;
+    --surface:#1c1c1e;--surface2:rgba(120,120,128,.24);
+    --fill:rgba(120,120,128,.24);--fill-strong:rgba(120,120,128,.36);
+    --text:#ffffff;--dim:#aeaeb2;
+    --border:rgba(84,84,88,.5);--hairline:rgba(84,84,88,.42);
+    --accent:#30d158;--accent2:#ffd60a;--on-accent:#062b14;--gold:#ffd60a;
+    --red:#ff453a;--orange:#ff9f0a;--green:#30d158;
+    --glass-bg:rgba(28,28,30,.68);--glass-border:rgba(255,255,255,.16);
+    --glass-shadow:0 8px 32px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
+    --scrim:rgba(0,0,0,.55);
+  }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:"Readex Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
-  background:radial-gradient(1100px 620px at 85% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%),
-  radial-gradient(900px 560px at 8% 12%,color-mix(in srgb,var(--accent2) 12%,transparent),transparent 60%),
-  linear-gradient(180deg,var(--bg2),var(--bg) 42%);background-attachment:fixed;
-  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
-input,select,textarea{font:inherit;min-height:36px}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scroll-padding-bottom:128px}
+body{margin:0;color:var(--text);background:var(--bg);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+input,select,textarea{font:inherit}
 a{color:var(--accent)}
-.font-hadith{font-family:"Amiri","Readex Pro",serif}
+.font-hadith{font-family:"Geeza Pro","SF Arabic",-apple-system,"Traditional Arabic",serif}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.glass{background:linear-gradient(150deg,var(--surface2),var(--surface) 55%);border:1px solid var(--border);border-radius:var(--radius);
-  backdrop-filter:blur(var(--glass-blur)) saturate(1.35);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.35);
-  box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14);transition:border-color .35s,box-shadow .35s}
-.glass-soft{background:var(--surface);border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-radius:var(--radius);
-  backdrop-filter:blur(calc(var(--glass-blur)*.7)) saturate(1.25);-webkit-backdrop-filter:blur(calc(var(--glass-blur)*.7)) saturate(1.25)}
-.glass-deep{background:linear-gradient(160deg,color-mix(in srgb,var(--bg2) 72%,transparent),color-mix(in srgb,var(--bg) 82%,transparent));
-  border:1px solid var(--border);border-radius:var(--radius);
-  backdrop-filter:blur(calc(var(--glass-blur)*1.4)) saturate(1.4);-webkit-backdrop-filter:blur(calc(var(--glass-blur)*1.4)) saturate(1.4);
-  box-shadow:0 26px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}
-.fx-on .glass:hover{border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-.tilt{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s,box-shadow .35s;position:relative;overflow:hidden}
-.tilt::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--glow),transparent 62%);opacity:0;transition:opacity .3s;pointer-events:none}
-.tilt::after{content:"";position:absolute;inset:-40% -80%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.16) 50%,transparent 58%);transform:translateX(-70%);transition:transform .9s;pointer-events:none}
-.fx-on .tilt:hover::before,.fx-on .tilt:active::before{opacity:1}
-.fx-on .tilt:hover::after{transform:translateX(70%)}
-@keyframes waveShine{0%{background-position:130% 50%}100%{background-position:-30% 50%}}
-.wave-num{background:linear-gradient(100deg,var(--text) 38%,var(--accent) 50%,var(--text) 62%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
-.fx-on .wave-num{animation:waveShine 3.4s ease-in-out infinite}
-.reveal{transform:translateY(18px);filter:blur(5px)}
-.reveal.in{transform:none;filter:none;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s;animation:fadeSlide .8s ease both}
-.fx-off .reveal{opacity:1;transform:none;filter:none}
-.stack-card{transition:transform .55s cubic-bezier(.2,.8,.25,1),opacity .55s;will-change:transform}
-.alt-rows>*:nth-child(even){background:color-mix(in srgb,var(--surface) 72%,transparent)}
-.alt-rows>*{transition:transform .25s,background .25s;border-radius:12px}
-.fx-on .alt-rows>*:hover{transform:translateX(-5px);background:var(--surface2)}
-.rail{transition:width .4s cubic-bezier(.2,.8,.25,1)}
-.rail .rail-label{opacity:0;transform:translateX(8px);transition:opacity .3s,transform .3s;white-space:nowrap}
-.rail:hover .rail-label,.rail.open .rail-label{opacity:1;transform:none}
-.drawer{transition:transform .5s cubic-bezier(.2,.85,.25,1)}
-.scrim{transition:opacity .4s}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.fx-on .floaty{animation:floaty 6s ease-in-out infinite}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 26px 4px var(--glow)}}
-.fx-on .pulse-glow{animation:pulseGlow 3.2s ease-in-out infinite}
-@keyframes fadeSlide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.fade-slide{animation:fadeSlide .55s ease both}
-.fx-off .fade-slide{animation:none}
-.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13px;
-  backdrop-filter:blur(10px);transition:all .25s;min-height:36px;position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed="true"],.chip.active{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 62%,var(--accent2)));
-  color:var(--on-accent);border-color:transparent;font-weight:600}
-.fx-on .chip:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.28),0 0 0 1px var(--border)}
-.chip:active{transform:translateY(0) scale(.97)}
-.chip:disabled{opacity:.45;cursor:default}
-.btn-accent{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 58%,var(--accent2)));color:var(--on-accent);
-  font-weight:700;border-radius:14px;padding:10px 20px;min-height:44px;display:inline-flex;align-items:center;gap:8px;justify-content:center;
-  box-shadow:0 10px 26px color-mix(in srgb,var(--accent) 34%,transparent);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;text-decoration:none}
-.btn-accent::after{content:"";position:absolute;inset:-30% -70%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.5) 50%,transparent 58%);transform:translateX(75%);transition:transform .8s;pointer-events:none}
-.fx-on .btn-accent:hover{transform:translateY(-2px)}
-.fx-on .btn-accent:hover::after{transform:translateX(-75%)}
-.btn-accent:active{transform:scale(.97)}
-.btn-accent:disabled{opacity:.5}
-.input-glass{background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--border);border-radius:14px;
-  padding:11px 16px;color:var(--text);width:100%;min-height:46px;backdrop-filter:blur(12px)}
-.input-glass::placeholder{color:var(--dim)}
-.input-glass:focus{outline:2px solid color-mix(in srgb,var(--accent) 65%,transparent);outline-offset:1px}
-select.input-glass option{background:var(--bg2);color:var(--text)}
-::selection{background:var(--accent);color:var(--on-accent)}
-*{scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
-.aurora{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.aurora-blob{position:absolute;border-radius:9999px;filter:blur(44px);opacity:.42;mix-blend-mode:screen;will-change:transform}
-.aurora-a{width:56vw;height:56vw;top:-22vw;right:-14vw;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 42%,transparent),transparent 68%);animation:auroraDrift 19s ease-in-out infinite alternate}
-.aurora-b{width:48vw;height:48vw;bottom:-20vw;left:-12vw;background:radial-gradient(circle,color-mix(in srgb,var(--accent2) 38%,transparent),transparent 68%);animation:auroraDrift 24s ease-in-out infinite alternate-reverse}
-.aurora-c{width:34vw;height:34vw;top:34%;left:38%;background:radial-gradient(circle,rgba(120,140,255,.30),transparent 68%);animation:auroraDrift 29s ease-in-out infinite alternate}
-@keyframes auroraDrift{0%{transform:translate(0,0) scale(1) rotate(0)}50%{transform:translate(-6vw,5vh) scale(1.14) rotate(24deg)}100%{transform:translate(5vw,-4vh) scale(.94) rotate(-18deg)}}
-.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;z-index:1;pointer-events:none;border-radius:9999px;mix-blend-mode:screen;
-  background:radial-gradient(circle,color-mix(in srgb,var(--accent) 15%,transparent),transparent 62%);will-change:transform}
-.scroll-progress{position:fixed;top:0;right:0;left:0;height:3.5px;z-index:80;transform-origin:right center;transform:scaleX(0);
-  background:linear-gradient(90deg,var(--accent2),var(--accent),#ffe9b0);box-shadow:0 0 14px var(--glow)}
-@keyframes pageEnter{from{opacity:0;transform:translateY(22px) scale(.992);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
-.fx-on .page-enter{animation:pageEnter .65s cubic-bezier(.2,.8,.25,1) both}
-@keyframes orbitRing{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-.orbit-ring{position:absolute;inset:-13px;border-radius:9999px;border:1.5px dashed color-mix(in srgb,var(--accent) 65%,transparent)}
-.orbit-ring::after{content:"";position:absolute;top:-4px;right:50%;width:8px;height:8px;border-radius:9999px;background:var(--accent2);box-shadow:0 0 12px var(--accent2)}
-.fx-on .orbit-ring{animation:orbitRing 9s linear infinite}
-.title-3d{text-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,transparent),0 2px 0 color-mix(in srgb,var(--accent) 38%,transparent),
-  0 3px 0 color-mix(in srgb,var(--accent) 24%,transparent),0 10px 28px rgba(0,0,0,.5),0 0 44px var(--glow);transform:perspective(700px) rotateX(4deg)}
-@keyframes segmentPop{0%{transform:scale(.94)}55%{transform:scale(1.045)}100%{transform:scale(1)}}
-.fx-on .segment-pop{animation:segmentPop .45s cubic-bezier(.2,.9,.3,1.4) both}
-@keyframes leafSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
-.fx-on .leaf-sway{display:inline-block;animation:leafSway 3.6s ease-in-out infinite;transform-origin:bottom center}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){
-  .fx-on .wave-num,.fx-on .floaty,.fx-on .pulse-glow,.aurora-blob,.orbit-ring,.leaf-sway,.page-enter,.segment-pop{animation:none!important}
-  .reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}
+::selection{background:color-mix(in srgb,var(--accent) 30%,transparent)}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:10px}
+/* طبقة المحتوى: مواد قياسية لا زجاج */
+.glass{background:var(--surface);border:.5px solid var(--hairline);border-radius:var(--radius);
+  box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.glass-soft{background:var(--fill);border-radius:14px}
+/* الطبقة الوظيفية: Liquid Glass */
+.glass-deep{background:var(--glass-bg);border:.5px solid var(--glass-border);border-radius:22px;
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:var(--glass-shadow)}
+.nav-bar{background:var(--glass-bg);backdrop-filter:blur(24px) saturate(180%);
+  -webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:.5px solid var(--hairline)}
+.tab-bar{background:var(--glass-bg);border:.5px solid var(--glass-border);border-radius:999px;
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:var(--glass-shadow);display:flex;padding:6px}
+.sheet{background:var(--glass-bg);border:.5px solid var(--glass-border);
+  backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);
+  box-shadow:var(--glass-shadow);animation:sheetUp .45s var(--spring) both}
+@media (prefers-reduced-transparency:reduce){
+  .glass-deep,.nav-bar,.tab-bar,.sheet{background:var(--surface);
+    backdrop-filter:none;-webkit-backdrop-filter:none}
 }
-/* layout */
-.wrap{position:relative;z-index:10;max-width:72rem;margin:0 auto;padding:1.5rem 1rem 6rem}
-@media(min-width:1024px){.wrap{padding-right:6rem}}
-header.top{position:sticky;top:0;z-index:30;padding:0 1rem}
-.header-bar{max-width:72rem;margin:.75rem auto 0;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:.5rem}
-.logo{display:flex;align-items:center;gap:.5rem;padding:0 .5rem;font-size:1.25rem;font-weight:700;min-height:44px}
-.logo-badge{width:2.25rem;height:2.25rem;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-size:1rem}
-.top-nav{order:3;width:100%;display:flex;gap:.25rem;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
-.top-nav::-webkit-scrollbar{display:none}
-.top-nav button{flex-shrink:0;border-radius:999px;padding:.5rem .9rem;font-size:.875rem;font-weight:600;color:var(--dim);min-height:40px}
-.top-nav button[aria-current="page"]{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)));color:var(--on-accent)}
-.theme-btn{margin-inline-start:auto;flex-shrink:0;border-radius:999px;padding:.5rem .9rem;font-size:.875rem;font-weight:600;background:var(--surface2);min-height:40px}
-@media(min-width:1024px){.top-nav{display:none}}
-.rail{position:fixed;right:.75rem;top:50%;transform:translateY(-50%);z-index:40;width:68px;display:none;flex-direction:column;gap:.25rem;overflow:hidden;padding:.5rem}
-.rail:hover{width:13rem}
-@media(min-width:1024px){.rail{display:flex}}
-.rail button{display:flex;align-items:center;gap:.75rem;border-radius:1rem;padding:.6rem .75rem;text-align:right;font-weight:600;min-height:44px}
-.rail button[aria-current="page"]{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)));color:var(--on-accent)}
-.rail .icon{width:1.5rem;flex-shrink:0;text-align:center;font-size:1.125rem}
-.edge-handle{position:fixed;top:50%;transform:translateY(-50%);z-index:40;width:1.75rem;height:6rem;display:flex;align-items:center;justify-content:center;color:var(--accent)}
-@media(min-width:1024px){.edge-handle{display:none}}
-.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55)}
-.drawer{position:fixed;top:0;bottom:0;z-index:50;width:82vw;max-width:20rem}
-.drawer-inner{display:flex;height:100%;flex-direction:column;gap:.25rem;overflow-y:auto;padding:1rem}
-.drawer nav button{display:flex;align-items:center;gap:.75rem;width:100%;border-radius:1rem;padding:.75rem 1rem;text-align:right;font-weight:600;background:var(--surface);min-height:48px}
-.drawer nav button[aria-current="page"]{background:linear-gradient(140deg,var(--accent),color-mix(in srgb,var(--accent) 60%,var(--accent2)));color:var(--on-accent)}
-.theme-dot{width:2.5rem;height:2.5rem;border-radius:999px;border:2px solid transparent;transition:transform .2s;min-height:40px}
-.theme-dot:hover{transform:scale(1.1)}
-.fx-label{display:flex;cursor:pointer;align-items:center;justify-content:space-between;gap:.75rem;border-radius:1rem;padding:.75rem 1rem;background:var(--surface);min-height:52px}
-.fx-label input{width:1.5rem;height:1.5rem;accent-color:var(--accent)}
-.space-y>*+*{margin-top:1.5rem}
-.space-y-lg>*+*{margin-top:2.5rem}
-.space-y-sm>*+*{margin-top:1rem}
-h1.hero{font-size:2.5rem;font-weight:700;line-height:1.25;margin:.75rem 0 0}
-@media(min-width:768px){h1.hero{font-size:3.2rem}}
-h2.sec{font-size:1.6rem;font-weight:700;margin:0}
-@media(min-width:768px){h2.sec{font-size:1.9rem}}
-.sub{margin-top:.5rem;max-width:48rem;line-height:1.9;color:var(--dim)}
-.dim{color:var(--dim)} .small{font-size:.875rem} .tiny{font-size:.75rem}
+@keyframes sheetUp{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
+.sheet-grabber{width:38px;height:5px;border-radius:999px;background:var(--fill-strong);margin:8px auto 4px}
+.scrim{position:fixed;inset:0;z-index:50;background:var(--scrim);animation:scrimIn .3s ease both}
+@keyframes scrimIn{from{opacity:0}to{opacity:1}}
+.sheet-wrap{position:fixed;inset-inline:0;bottom:0;z-index:51;max-height:88dvh;overflow-y:auto;
+  border-radius:28px 28px 0 0;padding:4px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.sheet-wrap{inset-inline:auto;left:50%;transform:translateX(-50%);
+  width:min(520px,94vw);bottom:24px;border-radius:28px;padding-bottom:20px}
+  @keyframes sheetUp{from{transform:translate(-50%,48px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;padding:4px 0 8px}
+.sheet-head h2{font-size:20px;font-weight:700;margin:0}
+.more-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;border-radius:12px;
+  padding:6px 12px;text-align:right;font-weight:600}
+.more-row[aria-current="page"]{color:var(--accent)}
+.more-row .tile{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#34c759,#1b7a4d);color:#fff;flex-shrink:0}
+.more-row .chev{margin-inline-start:auto;color:var(--dim);transform:rotate(90deg);display:flex}
+.tab-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  flex:1 1 0;min-height:52px;min-width:44px;border-radius:999px;color:var(--dim);
+  font-size:10.5px;font-weight:600;line-height:1.15;
+  transition:color .25s var(--spring),background .25s var(--spring),transform .18s var(--spring)}
+.tab-item:active{transform:scale(.94)}
+.tab-item[aria-current="page"]{color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 13%,transparent)}
+.sidebar-item{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 12px;
+  border-radius:12px;font-weight:600;text-align:right;color:var(--text);
+  transition:background .22s var(--spring),color .22s var(--spring),transform .18s var(--spring)}
+.sidebar-item:hover{background:var(--fill)}
+.sidebar-item:active{transform:scale(.98)}
+.sidebar-item[aria-current="page"]{background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.segmented{display:flex;gap:2px;padding:2px;background:var(--fill);border-radius:12px}
+.segmented>button{scroll-margin-bottom:128px}
+.segmented>button{flex:1 1 0;min-height:40px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;gap:7px;font-weight:600;color:var(--dim);padding:6px 10px;
+  transition:background .28s var(--spring),color .28s var(--spring),transform .18s var(--spring)}
+.segmented>button:active{transform:scale(.97)}
+.segmented>button[aria-pressed="true"]{background:var(--surface);color:var(--text);
+  box-shadow:0 2px 8px rgba(0,0,0,.12),0 .5px 1.5px rgba(0,0,0,.08)}
+.ios-switch{position:relative;width:52px;height:32px;min-height:32px;flex-shrink:0;border-radius:999px;
+  background:var(--fill-strong);transition:background .3s var(--spring)}
+.ios-switch::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:28px;height:28px;
+  border-radius:999px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.22);
+  transition:transform .32s var(--spring)}
+.ios-switch[aria-checked="true"]{background:var(--green)}
+.ios-switch[aria-checked="true"]::after{transform:translateX(-20px)}
+.chip{border:.5px solid var(--hairline);background:var(--surface);border-radius:999px;
+  padding:7px 15px;font-size:14px;font-weight:500;min-height:44px;
+  display:inline-flex;align-items:center;gap:7px;
+  transition:background .25s var(--spring),color .25s var(--spring),transform .18s var(--spring)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed="true"],.chip.active{background:var(--accent);color:var(--on-accent);
+  border-color:transparent;font-weight:600}
+.chip:disabled{opacity:.4}
+.chip-weak{background:color-mix(in srgb,var(--orange) 16%,var(--surface));color:var(--orange);
+  border-color:transparent;font-weight:600}
+.chip-mawdu{background:color-mix(in srgb,var(--red) 14%,var(--surface));color:var(--red);
+  border-color:transparent;font-weight:600}
+.btn-accent{background:var(--accent);color:var(--on-accent);font-weight:600;font-size:16px;
+  border-radius:999px;padding:11px 22px;min-height:48px;display:inline-flex;align-items:center;
+  justify-content:center;gap:8px;text-decoration:none;
+  transition:transform .18s var(--spring),opacity .2s ease}
+.btn-accent:active{transform:scale(.96)}
+.btn-accent:disabled{opacity:.45}
+.icon-btn{display:flex;align-items:center;justify-content:center;width:44px;height:44px;
+  border-radius:999px;flex-shrink:0;color:var(--accent);
+  transition:transform .18s var(--spring),background .22s ease}
+.icon-btn:hover{background:var(--fill)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.plain{background:var(--fill);color:var(--dim)}
+.input-glass{background:var(--fill);border:none;border-radius:12px;padding:11px 15px;
+  color:var(--text);width:100%;min-height:48px;font-size:16px}
+.input-glass::placeholder{color:var(--dim)}
+.input-glass:focus{outline:2px solid color-mix(in srgb,var(--accent) 70%,transparent);
+  outline-offset:0;background:var(--surface);box-shadow:0 0 0 .5px var(--hairline)}
+select.input-glass{appearance:none}
+.alt-rows>*{border-bottom:.5px solid var(--hairline);transition:background .2s ease}
+.alt-rows>*:last-child{border-bottom:none}
+.alt-rows>button:hover{background:var(--fill)}
+.alt-rows>button:active{background:var(--fill-strong)}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fade-slide{animation:fadeSlide .5s var(--spring) both}
+.fx-off .fade-slide{animation:none}
+@keyframes pageEnter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fx-on .page-enter{animation:pageEnter .45s var(--spring) both}
+.reveal{transform:translateY(10px)}
+.reveal.in{transform:none;transition:transform .6s var(--spring)}
+.fx-off .reveal{transform:none}
+.stack-card{transition:transform .5s var(--spring),opacity .5s ease}
+.wave-num{color:var(--accent);font-variant-numeric:tabular-nums}
+.grade-dot{display:inline-block;flex-shrink:0;border-radius:999px;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+@media (prefers-reduced-motion:reduce){
+  .fade-slide,.page-enter,.sheet,.scrim{animation:none!important}
+  .reveal{transform:none;transition:none}
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important}
+}
+/* التخطيط */
+.sidebar{position:fixed;bottom:12px;right:12px;top:12px;z-index:40;width:240px;display:none;
+  flex-direction:column;overflow-y:auto;padding:16px;border-radius:28px}
+@media(min-width:1024px){.sidebar{display:flex}.content{padding-right:264px}}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 8px 16px;text-align:right}
+.brand .tile{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#34c759,#1b7a4d);color:#fff;flex-shrink:0}
+.brand .tile.sm{width:36px;height:36px;border-radius:10px}
+.brand b{display:block;font-size:18px;line-height:1.35}
+.brand span.sub2{display:block;font-size:13px;color:var(--dim)}
+header.top{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
+.nav-inner{max-width:64rem;margin:0 auto;display:flex;align-items:center;gap:4px;padding:6px 12px}
+.nav-inner .brand{padding:4px}
+.nav-inner .brand b{font-size:17px}
+.nav-title{display:none;padding:0 8px;font-size:17px;font-weight:600}
+@media(min-width:1024px){.nav-inner .brand{display:none}.nav-title{display:block}}
+.nav-actions{margin-inline-start:auto;display:flex;align-items:center}
+.tabbar-wrap{position:fixed;inset-inline:12px;z-index:40;
+  bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:1024px){.tabbar-wrap{display:none}}
+.wrap{position:relative;z-index:10;max-width:64rem;margin:0 auto;padding:24px 16px 144px}
+@media(min-width:1024px){.wrap{padding-bottom:64px}}
+.space-y>*+*{margin-top:24px}
+.space-y-lg>*+*{margin-top:40px}
+.space-y-sm>*+*{margin-top:16px}
+h1.hero{font-size:42px;font-weight:700;line-height:1.2;letter-spacing:-.01em;margin:12px 0 0}
+@media(min-width:768px){h1.hero{font-size:52px}}
+h2.sec{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0}
+@media(min-width:768px){h2.sec{font-size:30px}}
+.sub{margin-top:8px;max-width:48rem;line-height:1.9;color:var(--dim)}
+.dim{color:var(--dim)} .small{font-size:14px} .tiny{font-size:12px}
 .center{text-align:center}
-.disclaimer{border-right:4px solid var(--accent);padding:1rem;font-size:.875rem;line-height:1.9}
+.disclaimer{padding:16px;font-size:14px;line-height:1.9;border-radius:var(--radius)}
 .disclaimer strong{color:var(--accent)}
-.grid-kpi{display:grid;gap:1.5rem}
+.grid-kpi{display:grid;gap:24px}
 @media(min-width:768px){.grid-kpi{grid-template-columns:1fr 1.2fr}}
-.stack{position:relative;height:14rem;cursor:pointer;user-select:none}
-.stack .stack-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;text-align:center}
-.stack .big{font-size:3rem;font-weight:700}
-.dots{display:flex;gap:.375rem;margin-top:1rem}
-.dots span{height:.375rem;border-radius:999px;transition:all .3s}
-.grid-books{display:grid;gap:1rem;margin-top:1.25rem}
+.stack{position:relative;height:224px;cursor:pointer;user-select:none}
+.stack .stack-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:24px;text-align:center}
+.stack .big{font-size:48px;font-weight:700}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots span{height:6px;border-radius:999px;transition:all .3s var(--spring)}
+.grid-books{display:grid;gap:16px;margin-top:20px}
 @media(min-width:640px){.grid-books{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1024px){.grid-books{grid-template-columns:repeat(3,1fr)}}
-.book-card{height:100%;padding:1.25rem;cursor:pointer}
-.grid-2{display:grid;gap:1.5rem}
+.book-card{height:100%;padding:20px;cursor:pointer;transition:transform .2s var(--spring)}
+.book-card:active{transform:scale(.98)}
+.grid-2{display:grid;gap:24px}
 @media(min-width:1024px){.grid-2{grid-template-columns:1fr 1fr}}
-.grid-src{display:grid;gap:1rem}
+.grid-src{display:grid;gap:16px}
 @media(min-width:768px){.grid-src{grid-template-columns:1fr 1fr}}
-.pad{padding:1.25rem}.pad-lg{padding:1.25rem}
-@media(min-width:768px){.pad-lg{padding:1.75rem}}
-.flex-wrap{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.flex-row{display:flex;gap:.5rem;align-items:center}
+.pad{padding:20px}.pad-lg{padding:20px}
+@media(min-width:768px){.pad-lg{padding:28px}}
+.flex-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flex-row{display:flex;gap:8px;align-items:center}
 .grow{flex:1;min-width:0}
-.narr-row{display:flex;width:100%;align-items:center;gap:.75rem;padding:.75rem 1rem;text-align:right;min-height:52px}
-.narr-row .rank{width:2rem;flex-shrink:0;text-align:center;font-weight:700;color:var(--accent)}
+.narr-row{display:flex;width:100%;align-items:center;gap:12px;padding:12px 16px;text-align:right;min-height:52px}
+.narr-row .rank{width:32px;flex-shrink:0;text-align:center;font-weight:700;color:var(--accent)}
 .narr-row .nm{font-weight:600;line-height:1.6;display:block}
-.narr-row .meta{font-size:.75rem;color:var(--dim);display:block}
+.narr-row .meta{font-size:12px;color:var(--dim);display:block}
 .narr-row .occ{text-align:left;flex-shrink:0}
 .narr-row .occ b{font-variant-numeric:tabular-nums}
-.grade-dot{display:inline-block;flex-shrink:0;border-radius:999px}
-.hadith-card{padding:1.25rem}
+.hadith-card{padding:20px}
 .hadith-text{font-size:19px;line-height:2.05;margin:0}
-.grade-tag{padding:.35rem .75rem;font-size:13px;border-radius:12px}
+.grade-tag{padding:6px 12px;font-size:13px;border-radius:12px}
 .grade-tag strong{color:var(--accent)}
-.pager{display:flex;align-items:center;justify-content:center;gap:.75rem;padding:1rem 0;flex-wrap:wrap}
-.chain{display:flex;flex-wrap:wrap;align-items:center;row-gap:.5rem}
-.chain .arrow{margin:0 .25rem;color:var(--accent)}
+.pager{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.chain{display:flex;flex-wrap:wrap;align-items:center;row-gap:8px}
+.chain .arrow{margin:0 4px;color:var(--accent)}
 canvas.viz{display:block;width:100%;border-radius:14px;touch-action:none;cursor:grab}
 canvas.viz:active{cursor:grabbing}
-.viz-box{padding:.5rem}
-.seg{display:flex;gap:.5rem;padding:.5rem}
-.seg button{flex:1;padding:.8rem;font-size:1rem}
-.lesson-head{display:flex;width:100%;align-items:center;justify-content:space-between;padding:1rem 1.25rem;text-align:right;min-height:56px}
-.lesson-num{width:2.25rem;height:2.25rem;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-weight:700;background:var(--accent);color:var(--on-accent);flex-shrink:0}
-.quiz-opts{display:grid;gap:.75rem;margin-top:1.25rem}
+.viz-box{padding:8px}
+.seg{margin-bottom:4px}
+.lesson-head{display:flex;width:100%;align-items:center;justify-content:space-between;
+  padding:16px 20px;text-align:right;min-height:56px}
+.lesson-num{width:36px;height:36px;border-radius:999px;display:inline-flex;align-items:center;
+  justify-content:center;font-weight:700;background:var(--accent);color:var(--on-accent);flex-shrink:0}
+.quiz-opts{display:grid;gap:12px;margin-top:20px}
 @media(min-width:640px){.quiz-opts{grid-template-columns:1fr 1fr}}
-.quiz-opt{padding:.9rem 1rem;text-align:right;font-weight:600;transition:all .25s;min-height:52px}
-.progress{height:.5rem;overflow:hidden;border-radius:999px;background:var(--surface2);margin-bottom:1.25rem}
-.progress>div{height:100%;border-radius:999px;background:var(--accent);transition:width .4s}
-.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1.25rem}
+.quiz-opt{padding:14px 16px;text-align:right;font-weight:600;min-height:52px;
+  transition:transform .18s var(--spring),background .25s var(--spring)}
+.quiz-opt:active{transform:scale(.98)}
+.quiz-correct{background:color-mix(in srgb,var(--green) 18%,var(--surface))!important;
+  border-color:var(--green)!important}
+.quiz-wrong{background:color-mix(in srgb,var(--red) 14%,var(--surface))!important;
+  border-color:var(--red)!important}
+.progress{height:8px;overflow:hidden;border-radius:999px;background:var(--fill);margin-bottom:20px}
+.progress>div{height:100%;border-radius:999px;background:var(--accent);transition:width .4s var(--spring)}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 @media(min-width:640px){.stat-grid{grid-template-columns:repeat(4,1fr)}}
-.stat{padding:1rem;text-align:center}
-.stat .v{font-size:1.5rem;font-weight:700}
-blockquote.entry{margin:1rem 0 0;padding:1rem}
+.stat{padding:16px;text-align:center}
+.stat .v{font-size:24px;font-weight:700}
+blockquote.entry{margin:16px 0 0;padding:16px}
 blockquote.entry p{font-size:19px;line-height:1.95;margin:0}
-footer.site{margin-top:3.5rem;text-align:center;font-size:.875rem;color:var(--dim);display:flex;flex-direction:column;gap:.75rem;align-items:center}
+footer.site{margin-top:56px;text-align:center;font-size:14px;color:var(--dim);
+  display:flex;flex-direction:column;gap:12px;align-items:center}
 .picker{position:relative;flex:1;min-width:0}
-.picker-list{position:absolute;inset-inline:0;top:100%;z-index:30;margin-top:.5rem;max-height:18rem;overflow:auto;padding:.5rem}
-.picker-list button{display:flex;width:100%;align-items:center;gap:.5rem;border-radius:12px;padding:.6rem .75rem;text-align:right;min-height:44px}
-.picker-list button:hover{background:var(--surface2)}
+.picker-list{position:absolute;inset-inline:0;top:100%;z-index:30;margin-top:8px;
+  max-height:288px;overflow:auto;padding:8px}
+.picker-list button{display:flex;width:100%;align-items:center;gap:8px;border-radius:12px;
+  padding:10px 12px;text-align:right;min-height:44px}
+.picker-list button:hover{background:var(--fill)}
 label.field{display:block}
-label.field span{display:block;margin-bottom:.35rem;font-size:.875rem;font-weight:600}
+label.field span{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
 textarea.input-glass{resize:vertical}
-.load-bar{height:.5rem;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:.75rem}
-.load-bar>div{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));transition:width .4s}
-#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+.load-bar{height:8px;border-radius:999px;background:var(--fill);overflow:hidden;margin-top:12px}
+.load-bar>div{height:100%;background:var(--accent);transition:width .4s var(--spring)}
 #confetti{position:fixed;inset:0;z-index:70;pointer-events:none}
-.info-bar{display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1.25rem}
-@media print{.rail,.edge-handle,header.top,#particles,.aurora,.cursor-glow{display:none!important}body{background:#fff;color:#000}}
+.info-bar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:20px}
+@media(max-width:767px){
+  .wrap{padding-top:16px}
+  .space-y-lg>*+*{margin-top:28px}
+  h1.hero{font-size:38px}
+  .stack{height:196px}
+  .disclaimer{padding:14px 16px}
+}
+@media print{.sidebar,.tabbar-wrap,header.top{display:none!important}
+  body{background:#fff;color:#000}.wrap{padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -233,8 +311,10 @@ textarea.input-glass{resize:vertical}
 <script>
 "use strict";
 /* واحة الحديث — الكتب الستة · نسخة ثابتة (Static) لملف واحد قابل للنشر على GitHub Pages.
-   التصميم: تصميم مصطفى الأصلي قبل Apple (جلاسمورفيزم، ثيمات لوميير والمصحف، بطاقات مكدسة،
-   شريط جانبي عائم، قائمة حواف، ميلان وتوهج، جسيمات نور، مفتاح إيقاف المؤثرات).
+   التصميم: تصميم Apple (Liquid Glass فاتح افتراضيًا، خط نظام Apple، ألوان نظام
+   دلالية ولون تمييز واحد، أيقونات بروح SF Symbols، شريط تبويبات سفلي زجاجي عائم
+   وأوراق سفلية على الجوال وشريط جانبي زجاجي على الشاشات الواسعة، مساحات لمس
+   44pt، حركة زنبركية، مظهر فاتح/داكن/النظام، RTL) مثل مساحة «واحة الحديث — نسخة Apple».
    البيانات المشتقة (تراجم الرواة في السلاسل، السلاسل، الروابط، فهرس الضعيف والموضوع)
    مضمّنة في هذا الملف، مستخرجة بنفس طريقة النسخة الأصلية (الاستخراج الآلي v6) من:
    - نصوص الكتب الستة وأحكامها: hadith-api المفتوح (Unlicense) — تُجلب النصوص عند الحاجة.
@@ -255,14 +335,43 @@ var BOOKS=[
 ];
 var BOOK_BY_ID={}; BOOKS.forEach(function(b,i){b.idx=i;BOOK_BY_ID[b.id]=b;});
 var NAV=[
- {id:"home",label:"الرئيسية",icon:"⌂"},{id:"books",label:"الكتب الستة",icon:"▦"},
- {id:"check",label:"تحقّق من حديث",icon:"◎"},{id:"narrators",label:"الرواة",icon:"◉"},
- {id:"weak",label:"الضعيف والموضوع",icon:"△"},{id:"learn",label:"مصطلح الحديث",icon:"✎"},
- {id:"quiz",label:"اختبر نفسك",icon:"؟"},{id:"network",label:"المدارات والشجرة",icon:"✦"},
- {id:"sources",label:"المصادر",icon:"❖"}
+ {id:"home",label:"الرئيسية",short:"الرئيسية"},{id:"books",label:"الكتب الستة",short:"الكتب"},
+ {id:"check",label:"تحقّق من حديث",short:"تحقّق"},{id:"narrators",label:"الرواة",short:"الرواة"},
+ {id:"weak",label:"الضعيف والموضوع",short:"الضعيف"},{id:"learn",label:"مصطلح الحديث",short:"المصطلح"},
+ {id:"quiz",label:"اختبر نفسك",short:"اختبر"},{id:"network",label:"المدارات والشجرة",short:"الشجرة"},
+ {id:"sources",label:"المصادر والمنهجية",short:"المصادر"}
 ];
+var PRIMARY_TABS=["home","books","check","narrators","network"];
+/* أيقونات مرسومة بروح SF Symbols: خطوط رفيعة مستديرة الأطراف */
+var ICON_PATHS={
+ home:["M4 11.5 12 4l8 7.5","M6.5 9.8V20h11V9.8","M10 20v-5h4v5"],
+ books:["M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z","M5 19.5A1.5 1.5 0 0 1 6.5 18H19v3H6.5A1.5 1.5 0 0 1 5 19.5z"],
+ check:["M12 3l7 2.8V12c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V5.8z","M9 11.8l2.1 2.1L15.4 9.6"],
+ narrators:["M9 11.2a3.4 3.4 0 1 0 0-6.8 3.4 3.4 0 0 0 0 6.8z","M3.6 19.4c.7-3.1 2.9-4.7 5.4-4.7s4.7 1.6 5.4 4.7","M16.8 11a2.8 2.8 0 1 0-1.2-5.4","M16.2 14.9c2.2.3 3.8 1.8 4.3 4.5"],
+ weak:["M12 4.2 21 20H3z","M12 10v4.2","M12 17.3v.3"],
+ learn:["M6 3.5h12.5v17H6z","M6 3.5A1.5 1.5 0 0 0 4.5 5v14A1.5 1.5 0 0 0 6 20.5","M9.5 8.5h5.5M9.5 12.5h5.5"],
+ quiz:["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z","M9.6 9.4a2.6 2.6 0 1 1 3.9 2.3c-.9.4-1.5 1-1.5 2.1","M12 17.2v.3"],
+ network:["M12 14.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z","M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17z","M12 5.2v.3M19.4 16.2v.3M4.6 16.2v.3"],
+ sources:["M9 6.5h11M9 12h11M9 17.5h11","M4.6 6.5v.3M4.6 12v.3M4.6 17.5v.3"],
+ search:["M11 17.5a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z","M15.8 15.8 20.5 20.5"],
+ settings:["M4.5 7.5h15M4.5 12h15M4.5 16.5h15","M9 5.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM15 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 14.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"],
+ x:["M6 6l12 12M18 6L6 18"],
+ download:["M12 4v10.5","M7.2 10.8 12 15.6l4.8-4.8","M4.5 19.5h15"],
+ leaf:["M5.5 18.5C5.5 11 11 5.4 19.8 4.2c-.6 8.8-5.4 14.3-12.8 14.3","M5.5 18.5c2.8-5.8 6.8-9.8 11.8-12"],
+ chevron:["M6 9.5l6 6 6-6"],
+ more:["M5 12v.3M12 12v.3M19 12v.3"]
+};
+function icon(name,size){size=size||24;
+ return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor"'+
+  ' stroke-width="'+(name==="more"?3.2:1.7)+'" stroke-linecap="round" stroke-linejoin="round"'+
+  ' aria-hidden="true" style="flex-shrink:0">'+
+  (ICON_PATHS[name]||[]).map(function(d){return '<path d="'+d+'"/>';}).join("")+'</svg>';}
 var GRADE_CATS=["companion","thiqa","saduq","maqbul","majhul","daif","matruk","unclassified"];
-var GRADE_COLORS={companion:"#f6cd73",thiqa:"#7fe0b4",saduq:"#c9b8ff",maqbul:"#8ecbff",majhul:"#c8cdd4",daif:"#ffb27a",matruk:"#ff9db0",unclassified:"#8fa3b8"};
+/* ألوان الدرجات على الخلفية الفاتحة (تباين آمن) */
+var GRADE_COLORS={companion:"#a97b0f",thiqa:"#178a50",saduq:"#7d5cd6",maqbul:"#1f7fb8",majhul:"#8e8e93",daif:"#d97a1f",matruk:"#d6455b",unclassified:"#6b7c8d"};
+/* ألوان الدرجات على الخلفية الداكنة */
+var GRADE_COLORS_DARK={companion:"#ffd60a",thiqa:"#30d158",saduq:"#bf5af2",maqbul:"#64d2ff",majhul:"#aeaeb2",daif:"#ff9f0a",matruk:"#ff6482",unclassified:"#8fa3b8"};
+function gradeColor(cat){return (isDark()?GRADE_COLORS_DARK:GRADE_COLORS)[cat]||"#8fa3b8";}
 var GRADE_LABELS={companion:"صحابي",thiqa:"ثقة فما فوقها",saduq:"صدوق ونحوه",maqbul:"مقبول",majhul:"مجهول أو مستور",daif:"ضعيف أو لين",matruk:"متروك أو متهم",unclassified:"غير مصنف"};
 var GRADE_GLOSS=[[/mawdu|fabricated/i,"موضوع"],[/da'?i?f jiddan/i,"ضعيف جدًا"],[/da'?i?f/i,"ضعيف"],
  [/sahih lighairihi/i,"صحيح لغيره"],[/hasan lighairihi/i,"حسن لغيره"],[/hasan sahih/i,"حسن صحيح"],
@@ -314,40 +423,39 @@ var TOP_COMPANIONS=SORTED_NARR.filter(function(n){return n.gradeCat==="companion
 function gradeDist(){var m={};NARRATORS.forEach(function(n){m[n.gradeCat]=(m[n.gradeCat]||0)+1;});
  return Object.keys(m).map(function(cat){return{cat:cat,count:m[cat]};}).sort(function(a,b){return b.count-a.count;});}
 
-/* ================= الثيمات (لوميير + المصحف) ================= */
-function darkVars(bg,bg2,accent,accent2){return{"--bg":bg,"--bg2":bg2,"--accent":accent,"--accent2":accent2,
- "--text":"#f2ecdc","--dim":"#b9b4a3","--surface":"rgba(255,255,255,0.055)","--surface2":"rgba(255,255,255,0.10)",
- "--border":accent+"3d","--glow":accent+"59","--on-accent":"#1d1604","color-scheme":"dark"};}
-function lightVars(bg,bg2,accent,accent2){return{"--bg":bg,"--bg2":bg2,"--accent":accent,"--accent2":accent2,
- "--text":"#23352f","--dim":"#53655f","--surface":"rgba(255,253,247,0.55)","--surface2":"rgba(255,253,247,0.78)",
- "--border":accent+"45","--glow":accent+"40","--on-accent":"#ffffff","color-scheme":"light"};}
-var THEMES=[
- {id:"night-gold",name:"ليلي ذهبي",group:"لوميير",vars:darkVars("#070d1f","#0b1022","#f6cd73","#7fe0b4")},
- {id:"emerald-night",name:"زمردي ليلي",group:"لوميير",vars:darkVars("#04150f","#07231a","#34d399","#f6cd73")},
- {id:"sapphire",name:"ياقوتي أزرق",group:"لوميير",vars:darkVars("#050f24","#0a1a3d","#60a5fa","#a5b4fc")},
- {id:"violet-dusk",name:"بنفسجي الغسق",group:"لوميير",vars:darkVars("#120826","#1c0f3d","#c4b5fd","#f9a8d4")},
- {id:"ruby",name:"عقيقي أحمر",group:"لوميير",vars:darkVars("#1c060d","#2b0a16","#fb7185","#fbbf24")},
- {id:"amber",name:"كهرماني",group:"لوميير",vars:darkVars("#170e02","#261703","#fbbf24","#fb923c")},
- {id:"teal-deep",name:"فيروزي عميق",group:"لوميير",vars:darkVars("#02181c","#06303a","#2dd4bf","#93c5fd")},
- {id:"rose",name:"وردي ليلي",group:"لوميير",vars:darkVars("#1a0714","#2b0d22","#f9a8d4","#c4b5fd")},
- {id:"mono-dark",name:"أسود هادئ",group:"لوميير",vars:darkVars("#0a0a0c","#141418","#e5e0d0","#9ca3af")},
- {id:"forest",name:"غابة خضراء",group:"لوميير",vars:darkVars("#07130a","#0d2413","#86efac","#fde68a")},
- {id:"mushaf-classic",name:"مصحف كلاسيكي",group:"المصحف",vars:lightVars("#f4efe3","#faf7ef","#0f594d","#a58039")},
- {id:"mushaf-white",name:"أبيض نقي",group:"المصحف",vars:lightVars("#f7f7f5","#ffffff","#245d7a","#0f594d")},
- {id:"mushaf-green",name:"أخضر المدينة",group:"المصحف",vars:lightVars("#e9f2e7","#f4f8f0","#297568","#a58039")},
- {id:"mushaf-blue",name:"أزرق فيروزي",group:"المصحف",vars:lightVars("#e6f0f7","#f2f8fc","#245d7a","#2dd4bf")},
- {id:"mushaf-sand",name:"رملي أصفر",group:"المصحف",vars:lightVars("#f7eed3","#fcf6e0","#a58039","#b45309")},
- {id:"mushaf-rose",name:"وردي فاتح",group:"المصحف",vars:lightVars("#f9e9ec","#fdf2f4","#be5a6b","#a58039")}
-];
-function applyTheme(t){var r=document.documentElement;
- Object.keys(t.vars).forEach(function(k){ if(k==="color-scheme")r.style.colorScheme=t.vars[k]; else r.style.setProperty(k,t.vars[k]); });}
+/* ================= المظهر (فاتح/داكن/النظام) ================= */
+var APPEARANCES=[{id:"light",label:"فاتح"},{id:"dark",label:"داكن"},{id:"system",label:"النظام"}];
+function applyAppearance(a){document.documentElement.setAttribute("data-appearance",a);}
+function isDark(){
+ if(typeof state!=="undefined"&&state.appearance==="dark")return true;
+ if(typeof state!=="undefined"&&state.appearance==="light")return false;
+ return !!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+/* لوحة ألوان اللوحات (المدارات والشجرة) بحسب المظهر */
+function canvasPalette(){
+ return isDark()?{
+  gold:"#ffd60a",goldGlow:"#f6cd73",
+  ring:"rgba(174,174,178,0.16)",ringGold:"rgba(255,214,10,0.4)",
+  layerText:"rgba(174,174,178,0.75)",layerTextGold:"rgba(255,233,176,0.95)",
+  labelBg:"rgba(28,28,30,0.82)",labelText:"#ffffff",labelBorder:"rgba(255,255,255,0.18)",
+  pillBg:"rgba(28,28,30,0.88)",pillBorder:"rgba(255,214,10,0.55)",pillText:"#ffd60a",
+  path:"rgba(255,233,176,0.95)",pathSoft:"rgba(246,205,115,0.35)"
+ }:{
+  gold:"#a97b0f",goldGlow:"#e8c766",
+  ring:"rgba(60,60,67,0.14)",ringGold:"rgba(169,123,15,0.45)",
+  layerText:"rgba(92,92,99,0.85)",layerTextGold:"#8a6408",
+  labelBg:"rgba(255,255,255,0.95)",labelText:"#1c1c1e",labelBorder:"rgba(60,60,67,0.16)",
+  pillBg:"rgba(255,255,255,0.97)",pillBorder:"rgba(169,123,15,0.65)",pillText:"#6b4e05",
+  path:"#a97b0f",pathSoft:"rgba(169,123,15,0.3)"
+ };
+}
 </script>
 
 <script>
 "use strict";
 /* ================= الحالة ================= */
 var state={
- tab:"home", drawer:null, themeId:"night-gold", fx:true,
+ tab:"home", sheet:null, appearance:"light", fx:true, searchDraft:"",
  book:"bukhari", focusNum:null, narratorId:null,
  homePreview:"tree", stackIdx:0,
  booksPage:0, booksChapter:"", jump:"",
@@ -413,7 +521,7 @@ function disclaimer(compact){
   '</div>';
 }
 function gradeDot(cat,size){size=size||10;
- return '<span aria-hidden="true" class="grade-dot" style="width:'+size+'px;height:'+size+'px;background:'+(GRADE_COLORS[cat]||"#8fa3b8")+';box-shadow:0 0 8px '+(GRADE_COLORS[cat]||"#8fa3b8")+'"></span>';}
+ return '<span aria-hidden="true" class="grade-dot" style="width:'+size+'px;height:'+size+'px;background:'+gradeColor(cat)+'"></span>';}
 function sectionTitle(title,sub){
  return '<div class="reveal"><h2 class="sec">'+esc(title)+'</h2>'+(sub?'<p class="sub">'+esc(sub)+'</p>':"")+'</div>';
 }
@@ -438,8 +546,8 @@ function hadithCard(h,showChain){
  html+='<span class="chip">حديث رقم '+arNum(h.num)+'</span>';
  if(h.chapter>0)html+='<span class="chip">الكتاب '+arNum(h.chapter)+(h.chapterEn?" · "+esc(h.chapterEn):"")+'</span>';
  if(h.book==="bukhari"||h.book==="muslim")html+='<span class="chip">من الصحيحين</span>';
- if(wk==="mawdu")html+='<span class="chip" style="background:#7f1d2d;color:#ffe4e6">حُكم عليه بالوضع</span>';
- if(wk==="daif")html+='<span class="chip" style="background:#7c4a12;color:#ffedd5">حُكم عليه بالضعف</span>';
+ if(wk==="mawdu")html+='<span class="chip chip-mawdu">حُكم عليه بالوضع</span>';
+ if(wk==="daif")html+='<span class="chip chip-weak">حُكم عليه بالضعف</span>';
  html+='</header><p class="font-hadith hadith-text">'+esc(h.text)+'</p>';
  if(h.grades&&h.grades.length){
   html+='<div class="flex-wrap" style="margin-top:1rem" aria-label="أحكام العلماء على الحديث">';
@@ -543,16 +651,21 @@ function makeViz(canvas,height,key){
  return viz;
 }
 function vizBackground(ctx,w,h,t,fx){
+ var dark=isDark();
  var g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.max(w,h)*.75);
- g.addColorStop(0,"#121a3d");g.addColorStop(.55,"#0a1028");g.addColorStop(1,"#05081a");
+ if(dark){g.addColorStop(0,"#121a3d");g.addColorStop(.55,"#0a1028");g.addColorStop(1,"#05081a");}
+ else{g.addColorStop(0,"#ffffff");g.addColorStop(.55,"#f4f6f2");g.addColorStop(1,"#e9f0e8");}
  ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
- [[.22,.24,.42,"rgba(96,120,255,0.13)"],[.82,.78,.38,"rgba(246,205,115,0.10)"],[.65,.15,.3,"rgba(127,224,180,0.08)"]].forEach(function(nb){
+ (dark?[[.22,.24,.42,"rgba(96,120,255,0.13)"],[.82,.78,.38,"rgba(246,205,115,0.10)"],[.65,.15,.3,"rgba(127,224,180,0.08)"]]
+      :[[.22,.24,.42,"rgba(27,122,77,0.07)"],[.82,.78,.38,"rgba(232,199,102,0.12)"],[.65,.15,.3,"rgba(100,180,255,0.07)"]]
+ ).forEach(function(nb){
   var rg=ctx.createRadialGradient(w*nb[0],h*nb[1],0,w*nb[0],h*nb[1],w*nb[2]);
   rg.addColorStop(0,nb[3]);rg.addColorStop(1,"rgba(0,0,0,0)");
   ctx.fillStyle=rg;ctx.fillRect(0,0,w,h);});
- for(var i=0;i<130;i++){var x=hash01(i*3+1)*w,y=hash01(i*7+2)*h;
+ var stars=dark?130:70;
+ for(var i=0;i<stars;i++){var x=hash01(i*3+1)*w,y=hash01(i*7+2)*h;
   var tw=fx?.35+.65*Math.abs(Math.sin(t*.8+i)):.7;
-  ctx.globalAlpha=.5*tw;ctx.fillStyle="#ffeec2";
+  ctx.globalAlpha=(dark?.5:.22)*tw;ctx.fillStyle=dark?"#ffeec2":"#1b7a4d";
   ctx.beginPath();ctx.arc(x,y,hash01(i)*1.4+.4,0,6.283);ctx.fill();}
  ctx.globalAlpha=1;
 }
@@ -594,7 +707,7 @@ function mountOrbits(canvas,opts){
   if(opts.onSelect)opts.onSelect(best?best.n.id:null);
  };
  viz.draw=function(t){ viz.lastT=t; if(viz._key)vizViews[viz._key]={x:viz.view.x,y:viz.view.y,k:viz.view.k};
-  var ctx=viz.ctx(),w=viz.w,h=viz.h;
+  var ctx=viz.ctx(),w=viz.w,h=viz.h,P=canvasPalette();
   if(canvas.clientWidth&&Math.abs(canvas.clientWidth-w)>2)viz.resize();
   vizBackground(ctx,w,h,t,fxOn());
   var cx=w/2+viz.view.x,cy=h/2+viz.view.y,k=viz.view.k;
@@ -602,9 +715,9 @@ function mountOrbits(canvas,opts){
   /* حلقات الطبقات */
   for(var layer=1;layer<=13;layer++){var rr=52+layer*54;
    ctx.beginPath();ctx.arc(0,0,rr,0,6.283);
-   ctx.strokeStyle=layer===1?"rgba(246,205,115,.4)":"rgba(180,190,230,.13)";
+   ctx.strokeStyle=layer===1?P.ringGold:P.ring;
    ctx.lineWidth=1/k;ctx.stroke();
-   if(k>.3||layer===1||layer===13){ctx.fillStyle="rgba(220,225,245,.55)";ctx.font=(11/k)+"px 'Readex Pro',sans-serif";
+   if(k>.3||layer===1||layer===13){ctx.fillStyle=layer===1?P.layerTextGold:P.layerText;ctx.font=(11/k)+"px -apple-system,'SF Arabic',system-ui,sans-serif";
    ctx.textAlign="center";ctx.fillText(LAYER_LABELS[layer],0,-rr-4/k);}
   }
   /* خط التحديد إلى المركز */
@@ -616,7 +729,7 @@ function mountOrbits(canvas,opts){
    var a=p.angle+(fxOn()?t*orbitSpeed(p.layer):0);
    p._x=Math.cos(a)*p.radius;p._y=Math.sin(a)*p.radius;
    var dim=orbitDimmed(p,opts);
-   var key=(GRADE_COLORS[p.n.gradeCat]||"#8fa3b8")+(dim?"|d":"");
+   var key=gradeColor(p.n.gradeCat)+(dim?"|d":"");
    (byColor[key]=byColor[key]||[]).push(p);
   });
   Object.keys(byColor).forEach(function(key){
@@ -631,17 +744,17 @@ function mountOrbits(canvas,opts){
    if(!orbitVisible(p,opts)||orbitDimmed(p,opts))return;
    if(p.n.occ>=350){
     var rg=ctx.createRadialGradient(p._x,p._y,0,p._x,p._y,p.r*3.2);
-    rg.addColorStop(0,"rgba(255,255,255,.85)");rg.addColorStop(.3,(GRADE_COLORS[p.n.gradeCat]||"#fff")+"aa");
+    rg.addColorStop(0,"rgba(255,255,255,.85)");rg.addColorStop(.3,gradeColor(p.n.gradeCat)+"aa");
     rg.addColorStop(1,"rgba(0,0,0,0)");ctx.fillStyle=rg;
     ctx.beginPath();ctx.arc(p._x,p._y,p.r*3.2,0,6.283);ctx.fill();
    }
    var showLabel=p.n.occ>=1150||(k>.75&&p.n.occ>=350)||(k>1.6&&p.n.occ>=90);
-   if(showLabel){ctx.fillStyle="rgba(245,240,225,.92)";ctx.font="600 "+(12.5/k)+"px 'Readex Pro',sans-serif";
+   if(showLabel){ctx.fillStyle=P.labelText;ctx.font="600 "+(12.5/k)+"px -apple-system,'SF Arabic',system-ui,sans-serif";
     ctx.textAlign="center";ctx.fillText(p.short,p._x,p._y-p.r-5/k);}
   });
   /* طريق بين راويين */
   if(opts.pathIds&&opts.pathIds.length>1){
-   ctx.strokeStyle="#ffe9b0";ctx.lineWidth=2.4/k;ctx.beginPath();
+   ctx.strokeStyle=P.path;ctx.lineWidth=2.4/k;ctx.beginPath();
    var started=false;
    opts.pathIds.forEach(function(id){var p=placed.find(function(x){return x.n.id===id;});
     if(!p||p._x===undefined)return;
@@ -650,11 +763,11 @@ function mountOrbits(canvas,opts){
   }
   if(sel){var sp=placed.find(function(x){return x.n.id===sel.id;});
    if(sp&&sp._x!==undefined){
-    ctx.strokeStyle="rgba(246,205,115,.85)";ctx.lineWidth=1.8/k;
+    ctx.strokeStyle=P.pathSoft;ctx.lineWidth=1.8/k;
     ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sp._x,sp._y);ctx.stroke();
-    ctx.strokeStyle="#fff";ctx.lineWidth=2/k;
+    ctx.strokeStyle=P.gold;ctx.lineWidth=2/k;
     ctx.beginPath();ctx.arc(sp._x,sp._y,sp.r+6/k,0,6.283);ctx.stroke();
-    ctx.fillStyle="#fff";ctx.font="700 "+(15/k)+"px 'Readex Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillStyle=P.labelText;ctx.font="700 "+(15/k)+"px -apple-system,'SF Arabic',system-ui,sans-serif";ctx.textAlign="center";
     ctx.fillText(sp.short,sp._x,sp._y-sp.r-12/k);
    }}
   /* أصحاب الكتب الستة على الحافة */
@@ -664,7 +777,7 @@ function mountOrbits(canvas,opts){
    var rg=ctx.createRadialGradient(x,y,0,x,y,26);
    rg.addColorStop(0,"rgba(255,233,176,.95)");rg.addColorStop(.45,"rgba(246,205,115,.55)");rg.addColorStop(1,"rgba(246,205,115,0)");
    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,26,0,6.283);ctx.fill();
-   ctx.fillStyle="#231a05";ctx.font="700 13px 'Amiri',serif";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillStyle="#231a05";ctx.font="700 13px 'Geeza Pro','SF Arabic',serif";ctx.textAlign="center";ctx.textBaseline="middle";
    ctx.fillText(name,x,y);ctx.textBaseline="alphabetic";
   });
   /* المركز الذهبي */
@@ -672,7 +785,7 @@ function mountOrbits(canvas,opts){
   var cg=ctx.createRadialGradient(0,0,0,0,0,58*pulse);
   cg.addColorStop(0,"#fff7dd");cg.addColorStop(.45,"#f6cd73");cg.addColorStop(1,"rgba(246,205,115,0)");
   ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,0,58*pulse,0,6.283);ctx.fill();
-  ctx.fillStyle="#231a05";ctx.font="700 21px 'Amiri',serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#231a05";ctx.font="700 21px 'Geeza Pro','SF Arabic',serif";ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillText("النبي ﷺ",0,0);ctx.textBaseline="alphabetic";
   ctx.restore();
  };
@@ -768,21 +881,22 @@ function mountTree(canvas,opts){
  };
  viz.draw=function(t){
   if(viz._key)vizViews[viz._key]={x:viz.view.x,y:viz.view.y,k:viz.view.k};
-  var ctx=viz.ctx(),w=viz.w,h=viz.h;
+  var ctx=viz.ctx(),w=viz.w,h=viz.h,P=canvasPalette(),dark=isDark();
   if(canvas.clientWidth&&Math.abs(canvas.clientWidth-w)>2)viz.resize();
-  /* سماء ليلية خضراء */
+  /* سماء الشجرة: فاتحة خضراء نهارًا، ليلية في المظهر الداكن */
   var g=ctx.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,"#071426");g.addColorStop(.62,"#0a2018");g.addColorStop(1,"#12301c");
+  if(dark){g.addColorStop(0,"#071426");g.addColorStop(.62,"#0a2018");g.addColorStop(1,"#12301c");}
+  else{g.addColorStop(0,"#ffffff");g.addColorStop(.62,"#eef6ea");g.addColorStop(1,"#e2efdc");}
   ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
-  for(var i=0;i<90;i++){ctx.globalAlpha=.35+.4*Math.abs(Math.sin(t*.7+i));
-   ctx.fillStyle="#ffeec2";ctx.beginPath();
+  for(var i=0;i<(dark?90:36);i++){ctx.globalAlpha=dark?.35+.4*Math.abs(Math.sin(t*.7+i)):.1+.14*Math.abs(Math.sin(t*.7+i));
+   ctx.fillStyle=dark?"#ffeec2":"#ffffff";ctx.beginPath();
    ctx.arc(hash01(i*3)*w,hash01(i*11)*h*.6,hash01(i)*1.3+.4,0,6.283);ctx.fill();}
   ctx.globalAlpha=1;
   var cx=w/2+viz.view.x,cy=h/2+viz.view.y,k=viz.view.k;
   ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);
   var placed=layoutTree(roots);viz._placed=placed;
   /* الأرض والجذور */
-  ctx.fillStyle="rgba(24,64,38,.9)";
+  ctx.fillStyle=dark?"rgba(24,64,38,.9)":"#cfe6c8";
   ctx.beginPath();ctx.ellipse(0,330,1150,190,0,0,6.283);ctx.fill();
   ctx.strokeStyle="rgba(120,84,50,.75)";ctx.lineCap="round";
   for(var ri=-4;ri<=4;ri++){ctx.lineWidth=7-Math.abs(ri);
@@ -806,14 +920,14 @@ function mountTree(canvas,opts){
    ctx.stroke();
    p._sx=p.x+sway;
    if(p.depth<=1&&p.node.cnt>=90){
-    ctx.fillStyle="rgba(255,238,194,.9)";ctx.font="700 "+(13/k)+"px 'Readex Pro',sans-serif";
+    ctx.fillStyle=dark?"rgba(255,238,194,.9)":"#6b4e05";ctx.font="700 "+(13/k)+"px -apple-system,'SF Arabic',system-ui,sans-serif";
     ctx.textAlign="center";
     ctx.fillText(arNum(p.node.cnt),(from.x+p.x)/2+sway,(from.y+p.y)/2-14);
    }
   });
   /* الأوراق وقلوب العقد */
   placed.forEach(function(p){
-   var color=GRADE_COLORS[p.node.n.gradeCat]||"#8fa3b8";
+   var color=gradeColor(p.node.n.gradeCat);
    var leafCount=p.terminal?6:p.depth<=1?4:3;
    var leafLen=p.terminal?48:36;
    for(var li=0;li<leafCount;li++){
@@ -834,13 +948,13 @@ function mountTree(canvas,opts){
    ctx.beginPath();ctx.arc(p._sx,p.y,r,0,6.283);ctx.fillStyle=core;ctx.fill();
    if(p.node.hasMore&&p.terminal){
     ctx.beginPath();ctx.arc(p._sx+r+9,p.y-r-9,14,0,6.283);
-    ctx.fillStyle="rgba(10,20,16,.92)";ctx.strokeStyle="rgba(246,205,115,.85)";ctx.lineWidth=2.4;
+    ctx.fillStyle=P.pillBg;ctx.strokeStyle=P.pillBorder;ctx.lineWidth=2.4;
     ctx.fill();ctx.stroke();
-    ctx.fillStyle="#ffe9b0";ctx.font="700 21px 'Readex Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillStyle=P.pillText;ctx.font="700 21px -apple-system,'SF Arabic',system-ui,sans-serif";ctx.textAlign="center";
     ctx.fillText("+",p._sx+r+9,p.y-r-1);
    }
    if(opts.selectedKey===p.node.key){
-    ctx.strokeStyle="#fff";ctx.lineWidth=2.4/k;
+    ctx.strokeStyle=P.gold;ctx.lineWidth=2.4/k;
     ctx.beginPath();ctx.arc(p._sx,p.y,r+10,0,6.283);ctx.stroke();
    }
   });
@@ -851,7 +965,7 @@ function mountTree(canvas,opts){
    var rg=ctx.createRadialGradient(x,y,0,x,y,44);
    rg.addColorStop(0,"rgba(255,240,200,.98)");rg.addColorStop(.5,"rgba(246,205,115,.75)");rg.addColorStop(1,"rgba(246,205,115,0)");
    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,44,0,6.283);ctx.fill();
-   ctx.fillStyle="#231a05";ctx.font="700 17px 'Amiri',serif";ctx.textAlign="center";ctx.textBaseline="middle";
+   ctx.fillStyle="#231a05";ctx.font="700 17px 'Geeza Pro','SF Arabic',serif";ctx.textAlign="center";ctx.textBaseline="middle";
    ctx.fillText(name,x,y);ctx.textBaseline="alphabetic";
   });
   /* الأصل */
@@ -859,13 +973,13 @@ function mountTree(canvas,opts){
   var cg=ctx.createRadialGradient(0,-215,0,0,-215,86*pulse);
   cg.addColorStop(0,"#fff7dd");cg.addColorStop(.45,"rgba(246,205,115,.92)");cg.addColorStop(1,"rgba(246,205,115,0)");
   ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,-215,86*pulse,0,6.283);ctx.fill();
-  ctx.fillStyle="#231a05";ctx.font="700 27px 'Amiri',serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillStyle="#231a05";ctx.font="700 27px 'Geeza Pro','SF Arabic',serif";ctx.textAlign="center";ctx.textBaseline="middle";
   ctx.fillText("النبي ﷺ",0,-215);ctx.textBaseline="alphabetic";
   /* يراعات */
   if(fxOn())for(var fi=0;fi<26;fi++){
    var fx2=Math.sin(t*.32+fi*2.4)*880,fy=-160+Math.cos(t*.26+fi*1.9)*330;
    ctx.globalAlpha=.35+.55*Math.abs(Math.sin(t*1.4+fi));
-   ctx.fillStyle="#ffe9a8";ctx.beginPath();ctx.arc(fx2,fy,3.2,0,6.283);ctx.fill();}
+   ctx.fillStyle=dark?"#ffe9a8":"#e8c766";ctx.beginPath();ctx.arc(fx2,fy,3.2,0,6.283);ctx.fill();}
   ctx.globalAlpha=1;
   ctx.restore();
   /* التسميات بشارات داكنة في فضاء الشاشة: الجذوع دائمًا، والأعمق عند التقريب */
@@ -878,16 +992,16 @@ function mountTree(canvas,opts){
    var x=cx+p._sx*k,y=cy+p.y*k;
    if(x<-40||y<-40||x>w+40||y>h+40)return;
    var label=isFocus?p.node.n.name:p.short;
-   ctx.font=p.depth===0?"700 14.5px 'Readex Pro',sans-serif":"600 12px 'Readex Pro',sans-serif";
+   ctx.font=p.depth===0?"700 14.5px -apple-system,'SF Arabic',system-ui,sans-serif":"600 12px -apple-system,'SF Arabic',system-ui,sans-serif";
    var tw=ctx.measureText(label).width+18;
    var lx=p.depth===0?Math.min(w-tw/2-6,Math.max(tw/2+6,x+Math.cos(p.angle)*58)):x;
    var ly=p.depth===0?y-Math.sin(p.angle)*34-16-(rootLabelIdx++%3)*27:y-27;
-   ctx.fillStyle="rgba(7,14,24,.86)";
-   ctx.strokeStyle=p.depth===0?"rgba(246,205,115,.8)":"rgba(180,200,220,.35)";
+   ctx.fillStyle=P.labelBg;
+   ctx.strokeStyle=p.depth===0?P.pillBorder:P.labelBorder;
    ctx.lineWidth=1;ctx.beginPath();
    if(ctx.roundRect)ctx.roundRect(lx-tw/2,ly-13,tw,25,12);else ctx.rect(lx-tw/2,ly-13,tw,25);
    ctx.fill();ctx.stroke();
-   ctx.fillStyle=p.depth===0?"#ffe9b0":"#f2ecdc";
+   ctx.fillStyle=p.depth===0?P.pillText:P.labelText;
    ctx.fillText(label,lx,ly+4);
   });
  };
@@ -909,13 +1023,13 @@ function homeHtml(){
  var html='<div class="space-y-lg">';
  html+='<div class="reveal center" style="padding-top:.5rem">'+
   '<p class="font-hadith" style="font-size:1.25rem;color:var(--accent);margin:0">﴿وَمَا آتَاكُمُ الرَّسُولُ فَخُذُوهُ﴾</p>'+
-  '<h1 class="hero title-3d">واحة <span class="wave-num">الحديث</span></h1>'+'<p class="font-hadith" style="font-size:1.35rem;color:var(--accent);margin:.35rem 0 0">— الكتب الستة —</p>'+
+  '<h1 class="hero">واحة <span style="color:var(--accent)">الحديث</span></h1>'+'<p class="font-hadith" style="font-size:1.35rem;color:var(--accent);margin:.35rem 0 0">— الكتب الستة —</p>'+
   '<p class="dim" style="margin:.75rem auto 0;max-width:42rem;line-height:2">الكتب الستة في خريطة واحدة: افتح أي حديث، وتتبّع رواته واحدًا واحدًا إلى النبي ﷺ، واقرأ ترجمة كل راوٍ ودرجته عند ابن حجر في «تقريب التهذيب».</p></div>';
  html+=disclaimer(true);
  html+='<div class="grid-kpi"><div class="reveal"><div class="stack" role="button" tabindex="0" data-action="stack-next" aria-label="بطاقات الأرقام، اضغط للتقليب. الحالي: '+esc(kpis[state.stackIdx].label)+'">';
  kpis.forEach(function(kp,i){
   var offset=(i-state.stackIdx+kpis.length)%kpis.length;
-  html+='<div class="glass-deep stack-card" style="transform:translateY('+(offset*14)+'px) scale('+(1-offset*.045)+') rotate('+(offset===0?0:(offset%2?1.4:-1.4))+'deg);z-index:'+(kpis.length-offset)+';opacity:'+(offset>2?0:1-offset*.18)+';pointer-events:'+(offset===0?"auto":"none")+'">'+
+  html+='<div class="glass stack-card" style="transform:translateY('+(offset*14)+'px) scale('+(1-offset*.045)+') rotate('+(offset===0?0:(offset%2?1.4:-1.4))+'deg);z-index:'+(kpis.length-offset)+';opacity:'+(offset>2?0:1-offset*.18)+';pointer-events:'+(offset===0?"auto":"none")+'">'+
    '<div style="opacity:'+(offset===0?1:0)+';transition:opacity .35s;display:flex;flex-direction:column;align-items:center">'+
    '<div class="big">'+counterHtml(kp.value)+'</div>'+
    '<div style="margin-top:.5rem;font-size:1.125rem;font-weight:600">'+esc(kp.label)+'</div>'+
@@ -926,9 +1040,9 @@ function homeHtml(){
  });
  html+='</div></div>';
  html+='<div class="reveal"><div class="glass" style="padding:.75rem">'+
-  '<div class="flex-row" role="group" aria-label="اختيار العرض: الشجرة أو المدارات" style="margin-bottom:.75rem;padding:.25rem .25rem 0">'+
-  '<button type="button" class="chip grow '+(state.homePreview==="tree"?"segment-pop":"")+'" style="justify-content:center" aria-pressed="'+(state.homePreview==="tree")+'" data-action="home-preview" data-view="tree"><span class="leaf-sway" aria-hidden="true">❧</span> شجرة الرواية</button>'+
-  '<button type="button" class="chip grow '+(state.homePreview==="orbits"?"segment-pop":"")+'" style="justify-content:center" aria-pressed="'+(state.homePreview==="orbits")+'" data-action="home-preview" data-view="orbits"><span class="leaf-sway" aria-hidden="true">✦</span> مدارات الرواة</button></div>'+
+  '<div class="segmented" role="group" aria-label="اختيار العرض: الشجرة أو المدارات" style="margin-bottom:.75rem">'+
+  '<button type="button" aria-pressed="'+(state.homePreview==="tree")+'" data-action="home-preview" data-view="tree">'+icon("leaf",18)+' شجرة الرواية</button>'+
+  '<button type="button" aria-pressed="'+(state.homePreview==="orbits")+'" data-action="home-preview" data-view="orbits">'+icon("network",18)+' مدارات الرواة</button></div>'+
   '<canvas class="viz" id="home-viz" aria-label="'+(state.homePreview==="tree"?"شجرة الرواية":"مدارات الرواة")+'"></canvas>'+
   '<div class="flex-wrap" style="justify-content:space-between;padding:.75rem .5rem .25rem">'+
   '<p class="small dim" style="margin:0;flex:1;min-width:12rem">'+(state.homePreview==="tree"
@@ -944,7 +1058,7 @@ function homeHtml(){
  html+='<div>'+sectionTitle("الكتب الستة","أمهات كتب السنة عند أهل السنة: الصحيحان والسنن الأربعة. الأعداد هنا هي مواضع الأحاديث في المصدر الرقمي المعتمد، وقد تختلف يسيرًا بين الطبعات باختلاف عدّ المكرر والمعلّق.")+
   '<div class="grid-books">';
  BOOKS.forEach(function(b,i){var m=BOOK_META[b.id];
-  html+='<div class="reveal"><div class="glass tilt book-card" role="button" tabindex="0" data-action="open-book" data-book="'+b.id+'" aria-label="فتح '+esc(b.ar)+'">'+
+  html+='<div class="reveal"><div class="glass book-card" role="button" tabindex="0" data-action="open-book" data-book="'+b.id+'" aria-label="فتح '+esc(b.ar)+'">'+
    '<div class="flex-wrap" style="justify-content:space-between;align-items:flex-start"><h3 class="font-hadith" style="font-size:1.5rem;font-weight:700;margin:0">'+esc(b.ar)+'</h3><span class="chip">'+esc(b.died)+'</span></div>'+
    '<p class="small dim" style="margin:.25rem 0 0">'+esc(b.author)+'</p>'+
    '<div style="margin-top:1rem;display:flex;align-items:flex-end;gap:.5rem"><span style="font-size:1.875rem;font-weight:700">'+counterHtml(m.count)+'</span>'+
@@ -1144,12 +1258,12 @@ function profileHtml(n){
  var teachers=(TEACHERS_OF[n.idx]||[]).slice(0,10);
  var students=(STUDENTS_OF[n.idx]||[]).slice(0,10);
  var occBooks=BOOKS.filter(function(b){return n.occByBook[b.idx]>0;});
- var html='<div class="glass-deep fade-slide pad-lg">'+
+ var html='<div class="glass fade-slide pad-lg">'+
   '<div class="flex-wrap" style="justify-content:space-between;align-items:flex-start;gap:.75rem"><div>'+
   '<h3 style="margin:0;font-size:1.5rem;display:flex;align-items:center;gap:.75rem">'+gradeDot(n.gradeCat,16)+esc(n.name)+'</h3>'+
   '<p class="small dim" style="margin:.25rem 0 0">'+esc(GRADE_LABELS[n.gradeCat]||n.gradeCat)+
   (n.tabaqa?" · من الطبقة "+arNum(n.tabaqa)+" عند ابن حجر":"")+(books?" · روى عنه: "+esc(books):"")+'</p></div>'+
-  '<button type="button" class="chip" data-action="close-profile" aria-label="إغلاق الترجمة">إغلاق ✕</button></div>';
+  '<button type="button" class="icon-btn plain" data-action="close-profile" aria-label="إغلاق الترجمة">'+icon("x",18)+'</button></div>';
  html+='<blockquote class="glass-soft entry"><p class="font-hadith">'+esc(n.entry)+'</p>'+
   '<footer class="tiny dim" style="margin-top:.5rem">— ابن حجر العسقلاني، «تقريب التهذيب»، ترجمة رقم '+arNum(n.id)+' (نص الترجمة كما في المصدر، والرموز في آخرها لأصحاب الكتب الذين رووا عنه)</footer></blockquote>';
  var stats=[{label:"موضع في الأسانيد",value:n.occ},{label:"شيخ روى عنه",value:n.teachers},
@@ -1237,15 +1351,15 @@ function pickerHtml(which,label,value){
 }
 function networkHtml(){
  var html='<div class="space-y">'+sectionTitle("المدارات والشجرة","وجهان لشبكة واحدة: شجرة رواية حية أصلها النبي ﷺ وجذوعها الصحابة وفروعها التلاميذ وثمارها الكتب الستة، ومدارات دوّارة الصحابة في قلبها الذهبي والطبقات حولها جيلًا بعد جيل. بدّل بينهما كما تشاء.");
- html+='<div class="glass seg" role="group" aria-label="اختيار العرض: شجرة الرواية أو مدارات الرواة">'+
-  '<button type="button" class="chip '+(state.netView==="tree"?"segment-pop":"")+'" style="justify-content:center" aria-pressed="'+(state.netView==="tree")+'" data-action="net-view" data-view="tree"><span class="leaf-sway" aria-hidden="true">❧</span> شجرة الرواية</button>'+
-  '<button type="button" class="chip '+(state.netView==="orbits"?"segment-pop":"")+'" style="justify-content:center" aria-pressed="'+(state.netView==="orbits")+'" data-action="net-view" data-view="orbits"><span class="leaf-sway" aria-hidden="true">✦</span> مدارات الرواة</button></div>';
+ html+='<div class="segmented seg" role="group" aria-label="اختيار العرض: شجرة الرواية أو مدارات الرواة">'+
+  '<button type="button" aria-pressed="'+(state.netView==="tree")+'" data-action="net-view" data-view="tree">'+icon("leaf",18)+' شجرة الرواية</button>'+
+  '<button type="button" aria-pressed="'+(state.netView==="orbits")+'" data-action="net-view" data-view="orbits">'+icon("network",18)+' مدارات الرواة</button></div>';
  if(state.netView==="tree"){
   html+='<div class="glass viz-box"><canvas class="viz" id="tree-viz" aria-label="شجرة الرواية"></canvas></div>';
   var sel=state.treeSelected;
   if(sel){
    var n=sel.n;
-   html+='<div class="glass-deep fade-slide info-bar" role="status">'+gradeDot(n.gradeCat,18)+
+   html+='<div class="glass fade-slide info-bar" role="status">'+gradeDot(n.gradeCat,18)+
     '<div class="grow"><div style="font-size:1.125rem;font-weight:700">'+esc(n.name)+'</div>'+
     '<div class="small dim" style="line-height:1.9">'+esc(GRADE_LABELS[n.gradeCat]||n.gradeCat)+
     (n.tabaqa?" · الطبقة "+arNum(n.tabaqa):"")+' · '+arNum(n.occ)+' موضعًا في الأسانيد'+
@@ -1292,7 +1406,7 @@ function networkHtml(){
   html+='<div class="glass viz-box"><canvas class="viz" id="orbits-viz" aria-label="مدارات الرواة"></canvas></div>';
   var selN=state.netSelected!==null?NARR_BY_ID[state.netSelected]:null;
   if(selN){
-   html+='<div class="glass-deep fade-slide info-bar" role="status">'+gradeDot(selN.gradeCat,18)+
+   html+='<div class="glass fade-slide info-bar" role="status">'+gradeDot(selN.gradeCat,18)+
     '<div class="grow"><div style="font-size:1.125rem;font-weight:700">'+esc(selN.name)+'</div>'+
     '<div class="small dim">'+esc(GRADE_LABELS[selN.gradeCat]||selN.gradeCat)+
     (selN.tabaqa?" · الطبقة "+arNum(selN.tabaqa):"")+' · '+arNum(selN.occ)+' موضعًا في الأسانيد'+
@@ -1445,13 +1559,13 @@ function quizHtml(){
    '<h3 style="font-size:1.25rem;font-weight:700;line-height:1.9;margin:0">'+esc(current.q)+'</h3>'+
    '<div class="quiz-opts">'+current.options.map(function(opt,i){
     var isAnswer=i===current.answer,isPicked=i===state.quizPicked;
-    var style="";
+    var cls="glass-soft quiz-opt",style="";
     if(state.quizPicked!==null){
-     if(isAnswer)style=' style="background:rgba(52,211,153,.25);border-color:#34d399"';
-     else if(isPicked)style=' style="background:rgba(251,113,133,.25);border-color:#fb7185"';
+     if(isAnswer)cls="glass quiz-opt quiz-correct";
+     else if(isPicked)cls="glass quiz-opt quiz-wrong";
      else style=' style="opacity:.55"';
     }
-    return '<button type="button" class="glass-soft quiz-opt" '+(state.quizPicked!==null?"disabled":"")+
+    return '<button type="button" class="'+cls+'" '+(state.quizPicked!==null?"disabled":"")+
      ' data-action="quiz-pick" data-i="'+i+'" aria-label="خيار: '+esc(opt)+'"'+style+'>'+esc(opt)+
      (state.quizPicked!==null&&isAnswer?" ✓":(state.quizPicked!==null&&isPicked?" ✕":""))+'</button>';
    }).join("")+'</div>';
@@ -1481,7 +1595,7 @@ function fireConfetti(){
  document.body.appendChild(canvas);
  var ctx=canvas.getContext("2d"),w=window.innerWidth,h=window.innerHeight;
  canvas.width=w;canvas.height=h;
- var colors=["#f6cd73","#7fe0b4","#8ecbff","#c9b8ff","#ff9db0","#ffe9b0"];
+ var colors=["#34c759","#ffcc00","#0a84ff","#bf5af2","#ff375f","#64d2ff"];
  var parts=[];
  for(var i=0;i<170;i++)parts.push({x:w/2+(Math.random()-.5)*w*.5,y:h*.32,
   vx:(Math.random()-.5)*13,vy:-6-Math.random()*9,r:3+Math.random()*5,
@@ -1506,24 +1620,26 @@ var APPLE_UI_INSTRUCTIONS=[
 "# تعليمات تصميم Apple — واحة الحديث",
 "",
 "> هذا الملف يوضَع في جذر مستودع «واحة الحديث» على GitHub، وهو المرجع الملزم لأي",
-"> إعادة تصميم مستقبلية بنظام Apple، سواء نفّذها Muse أو ChatGPT أو أي وكيل آخر.",
+"> تحديث لاحق للواجهة بنظام Apple، سواء نفّذه Muse أو ChatGPT أو أي وكيل آخر.",
 "",
 "## حالة النسخة الحالية (مهم)",
 "",
-"- نسخة GitHub الحالية (`index.html`) بتصميم مصطفى الأصلي **قبل Apple** كما طلب صراحة:",
-"  جلاسمورفيزم، ثيمات لوميير والمصحف الستة عشر، بطاقات مكدسة تقلب باللمس، عدّادات",
-"  بأرقام متحركة ولمعة موجية، شريط جانبي زجاجي عائم يتمدد من أيقونات لعناوين،",
-"  قائمة جانبية زجاجية بمقابض على الحافتين تفتح باللمس أو السحب، ميلان ثلاثي",
-"  وتوهج يتبع المؤشر ولمعان على البطاقات، جسيمات نور وشفق لوني، ومفتاح إيقاف المؤثرات.",
-"- لا تستبدل هذا التصميم بتصميم Apple من تلقاء نفسك. إعادة التصميم بنظام Apple",
-"  تحدث فقط بطلب صريح من مصطفى، وحينها تتبع هذا الملف حرفيًا.",
+"- نسخة GitHub الحالية (`index.html`) بتصميم **Apple** كما طلب مصطفى صراحة، مثل",
+"  مساحة «واحة الحديث — نسخة Apple»: Liquid Glass فاتح افتراضيًا، خط نظام Apple،",
+"  ألوان نظام دلالية ولون تمييز واحد، أيقونات بروح SF Symbols، شريط تبويبات سفلي",
+"  زجاجي عائم وأوراق سفلية على الجوال وشريط جانبي زجاجي على الشاشات الواسعة،",
+"  مساحات لمس 44pt، حركة زنبركية، مظهر فاتح/داكن/النظام، عربية RTL، وبطاقات",
+"  أرقام مكدسة تقلب باللمس وعدّادات زنبركية ومفتاح إيقاف الحركة.",
+"- حافظ على هذا التصميم في أي تحديث لاحق، واتبع قواعد هذا الملف حرفيًا؛ لا تعد",
+"  إلى التصميم الأصلي قبل Apple (جلاسمورفيزم وثيمات لوميير والمصحف) إلا بطلب",
+"  صريح من مصطفى.",
 "- عند أي تحديث لاحق (محتوى أو وظائف أو تصميم) حافظ على: البيانات والمصادر كما هي،",
 "  تنبيه الاستخراج الآلي غير المراجَع من متخصص ظاهرًا، العربية RTL، عمل الملف",
 "  وحده على GitHub Pages وعلى الهاتف دون خادم أو قاعدة بيانات.",
 "",
 "## مهارات GitHub المرجعية",
 "",
-"ابحث عن هذه المهارات واقرأها قبل أي إعادة تصميم، ولا تعتمد على ذاكرتك:",
+"ابحث عن هذه المهارات واقرأها قبل أي تحديث للواجهة، ولا تعتمد على ذاكرتك:",
 "",
 "1. **dickwu/apple-design-skill** — مراجعة وبناء واجهات بنظام Apple مستندة إلى",
 "   إرشادات Apple Human Interface Guidelines (HIG) كاملة:",
@@ -1535,7 +1651,7 @@ var APPLE_UI_INSTRUCTIONS=[
 "   وخاصة أقسام: Liquid Glass والمواد، الألوان الدلالية، الخطوط، التخطيط،",
 "   شريط التبويبات والأوراق السفلية، الحركة، إمكانية الوصول، والمظهر الداكن.",
 "",
-"## قواعد تصميم Apple الملزمة عند إعادة التصميم",
+"## قواعد تصميم Apple الملزمة",
 "",
 "### المواد والزجاج (Liquid Glass)",
 "- الزجاج لعناصر التحكم والتنقل فقط (شريط التبويبات، الأشرطة، الأوراق، الأزرار",
@@ -1548,8 +1664,8 @@ var APPLE_UI_INSTRUCTIONS=[
 "- ألوان نظام Apple الدلالية (خلفية، سطح، نص أساسي/ثانوي، فاصل) ولون تمييز واحد",
 "  فقط يقود التفاعل، مع احترام تباين WCAG في الفاتح والداكن.",
 "- خط نظام Apple (SF) بأحجام وأوزان HIG، وعناوين كبيرة (Large Title) في رؤوس",
-"  الأقسام، ودعم تكبير الخط دون كسر التخطيط. خط المصحف/الحديث (Amiri) يبقى",
-"  لنصوص الأحاديث والتراجم فقط.",
+"  الأقسام، ودعم تكبير الخط دون كسر التخطيط. خط الحديث (Geeza Pro وما يقابله",
+"  عربيًا في نظام Apple) يبقى لنصوص الأحاديث والتراجم فقط.",
 "- أيقونات بروح SF Symbols: خطوط نظيفة متسقة السمك والحجم، لا إيموجي بديلًا عنها.",
 "",
 "### التخطيط والتنقل",
@@ -1574,7 +1690,7 @@ var APPLE_UI_INSTRUCTIONS=[
 "  الضعيف والموضوع، مصطلح الحديث، اختبر نفسك، المدارات والشجرة، المصادر.",
 "- عمل الصفحة ملفًا واحدًا `index.html` على GitHub Pages دون خادم.",
 "",
-"## عند تنفيذ إعادة التصميم",
+"## عند تنفيذ أي تحديث للواجهة",
 "",
 "1. اقرأ مهارتي GitHub أعلاه وإرشادات iOS HIG ذات الصلة قبل كتابة أي كود.",
 "2. طبّق القواعد أعلاه كلها، ووثّق في رسالة التعديل ما تغيّر ولماذا.",
@@ -1597,11 +1713,13 @@ var README_MD=[
 "",
 "## التصميم",
 "",
-"هذه النسخة بتصميم مصطفى الأصلي قبل Apple: جلاسمورفيزم وثيمات لوميير والمصحف",
-"الستة عشر، بطاقات مكدسة، عدّادات متحركة، شريط جانبي عائم، قائمة حواف، ميلان",
-"وتوهج وجسيمات نور، ومفتاح إيقاف المؤثرات.",
+"هذه النسخة بتصميم Apple مثل مساحة «واحة الحديث — نسخة Apple»: Liquid Glass",
+"فاتح افتراضيًا، خط نظام Apple، ألوان نظام دلالية ولون تمييز واحد، أيقونات بروح",
+"SF Symbols، شريط تبويبات سفلي زجاجي عائم وأوراق سفلية على الجوال وشريط جانبي",
+"زجاجي على الشاشات الواسعة، مساحات لمس 44pt، حركة زنبركية، ومظهر",
+"فاتح/داكن/النظام، مع بطاقات أرقام مكدسة وعدّادات زنبركية ومفتاح إيقاف الحركة.",
 "",
-"ولأي إعادة تصميم مستقبلية بنظام Apple يوجد في جذر المستودع ملف",
+"ولأي تحديث لاحق للواجهة يوجد في جذر المستودع ملف",
 "[`APPLE-UI-INSTRUCTIONS.md`](APPLE-UI-INSTRUCTIONS.md) وهو المرجع الملزم،",
 "ويوثّق مهارات GitHub المرجعية:",
 "",
@@ -1609,14 +1727,14 @@ var README_MD=[
 "- tzzs/apple-design-skill — https://github.com/tzzs/apple-design-skill",
 "- إرشادات Apple Human Interface Guidelines الرسمية (iOS HIG).",
 "",
-"لا يُستبدل التصميم الحالي بتصميم Apple إلا بطلب صريح من صاحب المشروع، وحينها",
-"يُتبع ملف التعليمات حرفيًا.",
+"يُحافَظ على تصميم Apple الحالي في أي تحديث، ويُتبع ملف التعليمات حرفيًا؛ ولا",
+"يُستبدل بغيره إلا بطلب صريح من صاحب المشروع.",
 "",
 "## ما في المستودع؟",
 "",
 "| الملف | المحتوى |",
 "|---|---|",
-"| `index.html` | الصفحة كاملة في ملف واحد: الواجهة والأقسام التسعة والمدارات والشجرة والمؤثرات والثيمات، وبيانات مشتقة مضمّنة (تراجم الرواة في السلاسل، سلاسل الأسانيد، روابط الشيخ والتلميذ، فهرس الضعيف والموضوع) |",
+"| `index.html` | الصفحة كاملة في ملف واحد بتصميم Apple: الواجهة والأقسام التسعة والمدارات والشجرة والمظهر فاتح/داكن/النظام، وبيانات مشتقة مضمّنة (تراجم الرواة في السلاسل، سلاسل الأسانيد، روابط الشيخ والتلميذ، فهرس الضعيف والموضوع) |",
 "| `README.md` | هذا الملف |",
 "| `APPLE-UI-INSTRUCTIONS.md` | تعليمات تصميم Apple الملزمة لأي تحديث لاحق |",
 "",
@@ -1640,7 +1758,7 @@ var README_MD=[
 "## حدود النسخة الثابتة",
 "",
 "- لا خادم ولا قاعدة بيانات: البلاغات عن الأخطاء تُنزَّل ملفًا نصيًا أو تُنسخ",
-"  بدل حفظها في قاعدة، واختيار الثيم والمؤثرات لا يُحفظ بعد إغلاق الصفحة.",
+"  بدل حفظها في قاعدة، واختيار المظهر والحركة لا يُحفظ بعد إغلاق الصفحة.",
 "- أقسام النصوص (الكتب، التحقق، الضعيف والموضوع، نماذج أحاديث الراوي) تحتاج",
 "  اتصالًا بالإنترنت لجلب النصوص من مصدرها؛ الرواة والمدارات والشجرة ومصطلح",
 "  الحديث والاختبار تعمل من البيانات المضمّنة دون اتصال.",
@@ -1662,12 +1780,12 @@ function sourcesHtml(){
  var html='<div class="space-y">'+sectionTitle("المصادر والمنهجية","من أين جاءت كل معلومة في هذه الشبكة، وكيف حُسبت أرقامها، وما حدودها.");
  html+=disclaimer(false);
  html+='<div class="glass pad"><h3 style="margin:0 0 .5rem;font-size:1.125rem">ملفات مستودع GitHub — نسخة ثابتة لملف واحد</h3>'+
-  '<p class="dim" style="line-height:2;margin:0">هذه الصفحة نسخة ثابتة (Static) من «واحة الحديث» بنفس تصميم مصطفى الأصلي قبل Apple، تعمل ملفًا واحدًا <span dir="ltr">index.html</span> دون خادم أو قاعدة بيانات، لتُنشر على GitHub Pages مثل مستودع المصحف وتُشارك Public. ضع في جذر المستودع ثلاثة ملفات: <span dir="ltr">index.html</span> و<span dir="ltr">README.md</span> و<span dir="ltr">APPLE-UI-INSTRUCTIONS.md</span>، ثم فعّل GitHub Pages من الفرع الرئيسي.</p>'+
-  '<p class="dim" style="line-height:2;margin:.5rem 0 0">ملف <span dir="ltr">APPLE-UI-INSTRUCTIONS.md</span> يربط المستودع بمهارة UI نظام Apple: يوثّق مهارتي GitHub ‏(<span dir="ltr">dickwu/apple-design-skill</span> و<span dir="ltr">tzzs/apple-design-skill</span>) وإرشادات iOS HIG وقواعد تصميم Apple الملزمة لأي تحديث لاحق، مع توضيح أن النسخة الحالية بتصميم مصطفى الأصلي قبل Apple كما طلب، وأن أي إعادة تصميم مستقبلية تتبع ملف التعليمات. و<span dir="ltr">README</span> المقترح يذكر الملف وروابط المهارات.</p>'+
+  '<p class="dim" style="line-height:2;margin:0">هذه الصفحة نسخة ثابتة (Static) من «واحة الحديث» بتصميم Apple (Liquid Glass) مثل مساحة «واحة الحديث — نسخة Apple»، تعمل ملفًا واحدًا <span dir="ltr">index.html</span> دون خادم أو قاعدة بيانات، لتُنشر على GitHub Pages مثل مستودع المصحف وتُشارك Public. ضع في جذر المستودع ثلاثة ملفات: <span dir="ltr">index.html</span> و<span dir="ltr">README.md</span> و<span dir="ltr">APPLE-UI-INSTRUCTIONS.md</span>، ثم فعّل GitHub Pages من الفرع الرئيسي.</p>'+
+  '<p class="dim" style="line-height:2;margin:.5rem 0 0">ملف <span dir="ltr">APPLE-UI-INSTRUCTIONS.md</span> يربط المستودع بمهارة UI نظام Apple: يوثّق مهارتي GitHub ‏(<span dir="ltr">dickwu/apple-design-skill</span> و<span dir="ltr">tzzs/apple-design-skill</span>) وإرشادات iOS HIG وقواعد تصميم Apple الملزمة لأي تحديث لاحق، مع توضيح أن النسخة الحالية بتصميم Apple كما طلب مصطفى، وأن أي تحديث لاحق للواجهة يتبع ملف التعليمات ويحافظ على التصميم. و<span dir="ltr">README</span> المقترح يذكر الملف وروابط المهارات.</p>'+
   '<div class="flex-wrap" style="margin-top:1rem">'+
-  '<button type="button" class="btn-accent" data-action="download-index"><span aria-hidden="true">⤓</span> نزّل index.html</button>'+
-  '<button type="button" class="chip" data-action="download-readme"><span aria-hidden="true">⤓</span> نزّل README.md</button>'+
-  '<button type="button" class="chip" data-action="download-apple"><span aria-hidden="true">⤓</span> نزّل APPLE-UI-INSTRUCTIONS.md</button>'+
+  '<button type="button" class="btn-accent" data-action="download-index">'+icon("download",18)+' نزّل index.html</button>'+
+  '<button type="button" class="chip" data-action="download-readme">'+icon("download",17)+' نزّل README.md</button>'+
+  '<button type="button" class="chip" data-action="download-apple">'+icon("download",17)+' نزّل APPLE-UI-INSTRUCTIONS.md</button>'+
   '</div></div>';
  var cards=[
   {t:"نصوص الأحاديث وأحكامها",b:"من مشروع hadith-api المفتوح (رخصة Unlicense) عبر شبكة jsDelivr: الطبعات العربية للكتب الستة بنصوصها الكاملة وأرقامها، وأحكام علماء مسمّين على أحاديث السنن الأربعة (الألباني، شعيب الأرنؤوط، زبير علي زئي، وغيرهم) منسوبة لقائليها بنصها الإنجليزي وترجمته. صحيحا البخاري ومسلم بلا أحكام مفردة في المصدر، فيُعرضان بوصفهما «من الصحيحين». النصوص الكاملة تُجلب من المصدر عند فتح كتاب أو بحث، لأن حجمها نحو ٤١ ميجا لا تُضمّن في ملف واحد."},
@@ -1676,10 +1794,10 @@ function sourcesHtml(){
   {t:"حدود الاستخراج الآلي",b:"الأسماء المختصرة في الأسانيد (كـ«سفيان» أو «مالك» وحدهما) قد لا تُطابَق أو تُطابَق لغير صاحبها، والرواة الذين لا ترجمة لهم في «التقريب» لا يظهرون، والأسانيد المتعددة في الحديث الواحد تُقرأ سلسلة واحدة. لذلك الأعداد تقريبية منهجية لا إحصاء محقق، وكل راوٍ مرتبط بنصوص أحاديثه لتتحقق بنفسك من الإسناد الأصلي."},
   {t:"أعداد الكتب",b:"المواضع المعروضة: "+BOOKS.map(function(b){return b.short+" "+arNum(BOOK_META[b.id].count);}).join("، ")+". تختلف أعداد الأحاديث بين الطبعات والمناهج باختلاف عدّ المكرر والمعلّق والمتابعات، فلا تُقارن هذه الأعداد بأعداد طبعة أخرى دون انتباه لطريقة العدّ."},
   {t:"الضعيف والموضوع",b:"قسم الضعيف والموضوع لا يعني إجماعًا على الحكم؛ يعني أن واحدًا على الأقل من العلماء المسمّين في المصدر حكم بذلك، وقد يصححه غيره. اقرأ الأحكام كلها منسوبة، وراجع كتب العلل والتخريج قبل العمل بحديث أو تركه."},
-  {t:"ما تعذّر نقله إلى النسخة الثابتة، ولماذا؟",b:"ثلاث وظائف من النسخة الأصلية تحتاج خادمًا وقاعدة بيانات فتغيّرت صورتها هنا: (١) بلاغات الأخطاء كانت تُحفظ في قاعدة وتُعرض لصاحب المساحة؛ هنا تُنزَّل ملفًا نصيًا أو تُنسخ لترسلها بنفسك. (٢) إعادة بناء البيانات من المصادر وإعادة استخراج السلاسل كانتا تعملان على الخادم؛ هنا البيانات المشتقة مضمّنة كما حُسبت عند بناء الملف، وتحديثها يكون بإعادة توليد الملف. (٣) حفظ اختيار الثيم والمؤثرات بين الزيارات كان بتخزين المتصفح؛ هنا يبقى الاختيار في جلسة الصفحة فقط. وما عدا ذلك فالأقسام التسعة ووظائفها منقولة كما هي، ونصوص الأحاديث تُجلب من مصدرها المفتوح عند الحاجة بدل قاعدة البيانات."}
+  {t:"ما تعذّر نقله إلى النسخة الثابتة، ولماذا؟",b:"ثلاث وظائف من النسخة الأصلية تحتاج خادمًا وقاعدة بيانات فتغيّرت صورتها هنا: (١) بلاغات الأخطاء كانت تُحفظ في قاعدة وتُعرض لصاحب المساحة؛ هنا تُنزَّل ملفًا نصيًا أو تُنسخ لترسلها بنفسك. (٢) إعادة بناء البيانات من المصادر وإعادة استخراج السلاسل كانتا تعملان على الخادم؛ هنا البيانات المشتقة مضمّنة كما حُسبت عند بناء الملف، وتحديثها يكون بإعادة توليد الملف. (٣) حفظ اختيار المظهر والحركة بين الزيارات كان بتخزين المتصفح؛ هنا يبقى الاختيار في جلسة الصفحة فقط. وما عدا ذلك فالأقسام التسعة ووظائفها منقولة كما هي، ونصوص الأحاديث تُجلب من مصدرها المفتوح عند الحاجة بدل قاعدة البيانات."}
  ];
  html+='<div class="grid-src">'+cards.map(function(c){
-  return '<div class="reveal"><div class="glass tilt pad" style="height:100%"><h3 style="margin:0 0 .5rem;font-size:1.125rem">'+esc(c.t)+'</h3><p class="dim" style="line-height:2;margin:0">'+esc(c.b)+'</p></div></div>';
+  return '<div class="reveal"><div class="glass pad" style="height:100%"><h3 style="margin:0 0 .5rem;font-size:1.125rem">'+esc(c.t)+'</h3><p class="dim" style="line-height:2;margin:0">'+esc(c.b)+'</p></div></div>';
  }).join("")+'</div>';
  html+='<div class="glass pad"><h3 style="margin:0 0 .5rem;font-size:1.125rem">حالة البيانات</h3>'+
   '<p class="dim" style="line-height:2;margin:0">بُنيت البيانات المشتقة المضمّنة في هذا الملف في '+esc(new Date(DATA.builtAt).toLocaleString("ar-EG"))+' بنفس طريقة الاستخراج المراجعة في النسخة الأصلية (نسخة الطريقة '+arNum(6)+'): '+
@@ -1704,62 +1822,89 @@ function reportText(){
 }
 
 /* ================= هيكل الصفحة ================= */
-function drawerHtml(){
- if(!state.drawer)return "";
- var side=state.drawer;
- var theme=THEMES.find(function(t){return t.id===state.themeId;})||THEMES[0];
- var html='<div class="scrim" data-action="close-drawer" aria-hidden="true"></div>'+
-  '<aside class="drawer glass-deep" aria-label="القائمة الجانبية" style="'+side+':0;border-radius:'+(side==="right"?"24px 0 0 24px":"0 24px 24px 0")+'">'+
-  '<button type="button" aria-label="إغلاق القائمة" data-action="close-drawer" style="position:absolute;left:.75rem;top:.75rem;z-index:10;width:2.5rem;height:2.5rem;border-radius:999px;background:var(--surface2);font-size:1.125rem">✕</button>'+
-  '<div class="drawer-inner"><div style="margin-bottom:.5rem;padding:.5rem .5rem 0">'+
-  '<div class="font-hadith" style="font-size:1.5rem;font-weight:700">واحة الحديث</div>'+
-  '<div class="small dim">الكتب الستة ورواتها</div></div><nav style="display:flex;flex-direction:column;gap:.25rem">';
- NAV.forEach(function(item){
-  html+='<button type="button" '+(state.tab===item.id?'aria-current="page"':"")+' data-action="go" data-tab="'+item.id+'">'+
-   '<span aria-hidden="true" style="width:1.5rem;text-align:center;font-size:1.125rem">'+item.icon+'</span>'+esc(item.label)+'</button>';
- });
- html+='</nav><div style="margin-top:1rem;border-top:1px solid var(--border);padding-top:1rem">'+
-  '<div class="small" style="margin-bottom:.5rem;padding:0 .5rem;font-weight:700">الثيمات الزجاجية</div>';
- ["لوميير","المصحف"].forEach(function(group){
-  html+='<div style="margin-bottom:.75rem"><div class="tiny dim" style="margin-bottom:.375rem;padding:0 .5rem">ثيمات '+group+'</div>'+
-   '<div class="flex-wrap" style="gap:.375rem;padding:0 .25rem">'+
-   THEMES.filter(function(t){return t.group===group;}).map(function(t){
-    return '<button type="button" class="theme-dot" aria-pressed="'+(state.themeId===t.id)+'" aria-label="ثيم '+esc(t.name)+'" title="'+esc(t.name)+'" data-action="theme" data-theme="'+t.id+'" style="background:linear-gradient(140deg,'+t.vars["--bg2"]+','+t.vars["--accent"]+');border-color:'+(state.themeId===t.id?"var(--accent)":"transparent")+'"></button>';
-   }).join("")+'</div></div>';
- });
- html+='<div class="small dim" style="padding:0 .5rem">الثيم الحالي: '+esc(theme.name)+'</div>'+
-  '<label class="fx-label" style="margin-top:1rem"><span style="font-weight:600">المؤثرات المبهرة</span>'+
-  '<input type="checkbox" id="fx-toggle" '+(state.fx?"checked":"")+' aria-label="تشغيل المؤثرات المبهرة أو إيقافها للعرض الهادئ"></label>'+
-  '<p class="tiny dim" style="padding:.5rem .5rem 0;line-height:1.7;margin:0">أوقفها لعرض هادئ بلا جسيمات ولا ميلان ولا لمعان.</p>'+
-  '</div></div></aside>';
+function appearanceControlsHtml(){
+ var html='<div><div class="small" style="margin-bottom:.5rem;padding:0 .25rem;font-weight:700">المظهر</div>'+
+  '<div class="segmented" role="group" aria-label="مظهر الواجهة">'+
+  APPEARANCES.map(function(a){
+   return '<button type="button" aria-pressed="'+(state.appearance===a.id)+'" data-action="appearance" data-appearance="'+a.id+'">'+a.label+'</button>';
+  }).join("")+'</div>'+
+  '<div style="display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem .25rem .25rem">'+
+  '<span style="font-weight:600">الحركة</span>'+
+  '<button type="button" role="switch" aria-checked="'+state.fx+'" aria-label="تشغيل الحركة أو إيقافها للعرض الهادئ" class="ios-switch" data-action="fx-toggle"></button></div>'+
+  '<p class="tiny dim" style="padding:0 .25rem;line-height:1.7;margin:0">أوقف الحركة لعرض هادئ، ويُحترم إعداد تقليل الحركة في جهازك تلقائيًا.</p></div>';
  return html;
 }
+function sheetHtml(){
+ if(!state.sheet)return "";
+ var kind=state.sheet;
+ var title=kind==="more"?"المزيد":kind==="settings"?"المظهر والحركة":"ابحث في الكتب الستة";
+ var html='<div class="scrim" data-action="close-sheet" aria-hidden="true"></div>'+
+  '<div role="dialog" aria-modal="true" aria-label="'+title+'" class="sheet sheet-wrap">'+
+  '<div class="sheet-grabber" aria-hidden="true"></div>'+
+  '<div class="sheet-head"><h2>'+title+'</h2>'+
+  '<button type="button" class="icon-btn plain" aria-label="إغلاق" data-action="close-sheet">'+icon("x",18)+'</button></div>';
+ if(kind==="more"){
+  html+='<div style="padding-bottom:1rem"><div class="glass alt-rows" style="padding:6px;overflow:hidden">'+
+   NAV.filter(function(n){return PRIMARY_TABS.indexOf(n.id)<0;}).map(function(item){
+    return '<button type="button" class="more-row" '+(state.tab===item.id?'aria-current="page"':"")+' data-action="go" data-tab="'+item.id+'">'+
+     '<span class="tile">'+icon(item.id,20)+'</span><span style="flex:1">'+esc(item.label)+'</span>'+
+     '<span class="chev">'+icon("chevron",18)+'</span></button>';
+   }).join("")+'</div>'+
+   '<div style="margin-top:1.25rem">'+appearanceControlsHtml()+'</div></div>';
+ }else if(kind==="settings"){
+  html+='<div style="padding-bottom:1rem">'+appearanceControlsHtml()+
+   '<p class="small dim" style="margin-top:1rem;line-height:1.9">نسخة GitHub الثابتة من «واحة الحديث» بتصميم Apple وLiquid Glass فاتح أولًا، بنفس البيانات والوظائف. التفاصيل في قسم «المصادر والمنهجية».</p></div>';
+ }else if(kind==="search"){
+  html+='<form style="padding-bottom:1rem" data-form="sheet-search">'+
+   '<label class="sr-only" for="sheet-search">عبارة من الحديث</label>'+
+   '<div style="position:relative"><span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--dim);display:flex">'+icon("search",19)+'</span>'+
+   '<input id="sheet-search" class="input-glass" style="padding-right:44px" placeholder="عبارة من متن الحديث…" value="'+esc(state.searchDraft)+'" data-search-draft="1"></div>'+
+   '<div class="flex-wrap" style="margin-top:.75rem">'+
+   ["إنما الأعمال بالنيات","الطهور شطر الإيمان","لا يؤمن أحدكم"].map(function(q){
+    return '<button type="button" class="chip" data-action="check-example" data-q="'+esc(q)+'">'+esc(q)+'</button>';
+   }).join("")+'</div>'+
+   '<button type="submit" class="btn-accent" style="margin-top:1rem;width:100%">ابحث في الكتب الستة</button>'+
+   '<p class="tiny dim" style="margin-top:.75rem;line-height:1.8">وجود الحديث يعني وروده في هذه الكتب بهذا اللفظ تقريبًا، وغيابه لا يعني أنه ليس حديثًا. الحكم بأقوال العلماء المنسوبة، لا بمجرد الوجود.</p></form>';
+ }
+ return html+'</div>';
+}
 function shellHtml(mainHtml){
- var html="";
- if(fxOn())html+='<div class="aurora" aria-hidden="true"><span class="aurora-blob aurora-a"></span><span class="aurora-blob aurora-b"></span><span class="aurora-blob aurora-c"></span></div>';
- html+='<nav class="rail glass-deep" aria-label="أقسام واحة الحديث">'+NAV.map(function(item){
-  return '<button type="button" '+(state.tab===item.id?'aria-current="page"':"")+' aria-label="'+esc(item.label)+'" data-action="go" data-tab="'+item.id+'">'+
-   '<span class="icon" aria-hidden="true">'+item.icon+'</span><span class="rail-label">'+esc(item.label)+'</span></button>';
- }).join("")+'</nav>';
- ["right","left"].forEach(function(side){
-  html+='<button type="button" class="glass-deep floaty edge-handle" aria-label="'+(side==="right"?"فتح القائمة من اليمين":"فتح القائمة من اليسار")+'" data-action="open-drawer" data-side="'+side+'" style="'+side+':0;border-radius:'+(side==="right"?"16px 0 0 16px":"0 16px 16px 0")+'"><span aria-hidden="true">'+(side==="right"?"‹":"›")+'</span></button>';
- });
- html+=drawerHtml();
- html+='<header class="top"><div class="glass-deep header-bar">'+
-  '<button type="button" class="logo font-hadith" data-action="go" data-tab="home" aria-label="الرئيسية">'+
-  '<span class="logo-badge pulse-glow" aria-hidden="true">✦</span>واحة الحديث</button>'+
-  '<nav class="top-nav" aria-label="الأقسام">'+NAV.map(function(item){
-   return '<button type="button" '+(state.tab===item.id?'aria-current="page"':"")+' data-action="go" data-tab="'+item.id+'">'+esc(item.label)+'</button>';
+ var moreActive=PRIMARY_TABS.indexOf(state.tab)<0;
+ var current=NAV.find(function(n){return n.id===state.tab;});
+ var html='<aside class="sidebar glass-deep" aria-label="أقسام واحة الحديث">'+
+  '<button type="button" class="brand" data-action="go" data-tab="home" aria-label="الرئيسية">'+
+  '<span class="tile" aria-hidden="true">'+icon("leaf",24)+'</span>'+
+  '<span><b>واحة الحديث</b><span class="sub2">الكتب الستة ورواتها</span></span></button>'+
+  '<nav style="display:flex;flex-direction:column;gap:2px" aria-label="الأقسام">'+
+  NAV.map(function(item){
+   return '<button type="button" class="sidebar-item" '+(state.tab===item.id?'aria-current="page"':"")+' data-action="go" data-tab="'+item.id+'">'+
+    icon(item.id,22)+esc(item.label)+'</button>';
   }).join("")+'</nav>'+
-  '<button type="button" class="theme-btn" aria-label="الثيمات والمؤثرات" data-action="open-drawer" data-side="right">الثيمات ◐</button>'+
-  '</div></header>';
+  '<div style="margin-top:auto;border-top:.5px solid var(--hairline);padding-top:1rem">'+appearanceControlsHtml()+'</div></aside>';
+ html+='<div class="content"><header class="top nav-bar"><div class="nav-inner">'+
+  '<button type="button" class="brand" data-action="go" data-tab="home" aria-label="الرئيسية">'+
+  '<span class="tile sm" aria-hidden="true">'+icon("leaf",20)+'</span><b>واحة الحديث</b></button>'+
+  '<span class="nav-title">'+esc(current?current.label:"")+'</span>'+
+  '<div class="nav-actions">'+
+  '<button type="button" class="icon-btn" aria-label="البحث في الأحاديث" data-action="open-sheet" data-sheet="search">'+icon("search",22)+'</button>'+
+  '<button type="button" class="icon-btn" aria-label="المظهر والحركة" data-action="open-sheet" data-sheet="settings">'+icon("settings",22)+'</button>'+
+  '</div></div></header>';
  html+='<main class="wrap"><div class="page-enter" id="page">'+mainHtml+'</div>'+
   '<footer class="site"><p class="font-hadith" style="font-size:1.125rem;color:var(--accent);margin:0">«نضّر الله امرأً سمع مقالتي فوعاها فأدّاها كما سمعها»</p>'+
   '<p style="margin:0">تجربة تقنية لعرض أسانيد الكتب الستة ورواتها — لم يراجعها متخصص، فلا يُعتمد عليها وحدها في نقل حديث أو الحكم عليه.</p>'+
-  '<p style="margin:0" class="flex-wrap"><button type="button" class="chip" data-action="download-index" aria-label="تنزيل ملف واحة الحديث index.html"><span aria-hidden="true">⤓</span> تنزيل index.html</button>'+
-  '<button type="button" class="chip" data-action="download-readme" aria-label="تنزيل README.md المقترح للمستودع"><span aria-hidden="true">⤓</span> README.md</button>'+
-  '<button type="button" class="chip" data-action="download-apple" aria-label="تنزيل APPLE-UI-INSTRUCTIONS.md"><span aria-hidden="true">⤓</span> APPLE-UI-INSTRUCTIONS.md</button></p>'+
-  '</footer></main>';
+  '<p style="margin:0" class="flex-wrap"><button type="button" class="chip" data-action="download-index" aria-label="تنزيل ملف واحة الحديث index.html">'+icon("download",17)+' تنزيل index.html</button>'+
+  '<button type="button" class="chip" data-action="download-readme" aria-label="تنزيل README.md المقترح للمستودع">'+icon("download",17)+' README.md</button>'+
+  '<button type="button" class="chip" data-action="download-apple" aria-label="تنزيل APPLE-UI-INSTRUCTIONS.md">'+icon("download",17)+' APPLE-UI-INSTRUCTIONS.md</button></p>'+
+  '</footer></main></div>';
+ html+='<div class="tabbar-wrap"><nav class="tab-bar" aria-label="أقسام واحة الحديث">'+
+  PRIMARY_TABS.map(function(id){
+   var item=NAV.find(function(n){return n.id===id;});
+   return '<button type="button" class="tab-item" '+(state.tab===id?'aria-current="page"':"")+' aria-label="'+esc(item.label)+'" data-action="go" data-tab="'+id+'">'+
+    icon(id,24)+esc(item.short)+'</button>';
+  }).join("")+
+  '<button type="button" class="tab-item" '+(moreActive?'aria-current="page"':"")+' aria-label="المزيد من الأقسام" data-action="open-sheet" data-sheet="more">'+
+  icon("more",24)+'المزيد</button></nav></div>';
+ html+=sheetHtml();
  return html;
 }
 function sectionHtml(){
@@ -1783,7 +1928,7 @@ function render(scrollTop){
  afterRender();
  if(scrollTop)window.scrollTo({top:0,behavior:fxOn()?"smooth":"auto"});
 }
-function go(tab){state.tab=tab;state.drawer=null;
+function go(tab){state.tab=tab;state.sheet=null;
  if(tab==="books")ensureBooks();
  if(tab==="weak"&&!state.weakItems&&!state.weakLoading)ensureWeak();
  if(tab==="narrators"&&state.narratorId!==null){var n=NARR_BY_ID[state.narratorId];if(n)ensureProfileHadiths(n);}
@@ -1805,13 +1950,13 @@ function afterRender(){
   },{threshold:.1});
   reveals.forEach(function(el){io.observe(el);});
  }else reveals.forEach(function(el){el.classList.add("in");});
- /* عدّادات */
+ /* عدّادات زنبركية */
  document.querySelectorAll(".counter").forEach(function(el){
   var value=Number(el.getAttribute("data-value"));
   if(!fxOn()){el.textContent=arNum(value);return;}
   var started=false;
   function start(){if(started)return;started=true;var t0=performance.now();
-   function step(t){var k=Math.min(1,(t-t0)/1600);var eased=1-Math.pow(1-k,3);
+   function step(t){var k=Math.min(1,(t-t0)/1100);var eased=1-Math.pow(1-k,4);
     el.textContent=arNum(Math.round(value*eased));
     if(k<1)requestAnimationFrame(step);}
    requestAnimationFrame(step);}
@@ -1822,102 +1967,27 @@ function afterRender(){
    io2.observe(el);
   }else start();
  });
- /* ميلان البطاقات */
- document.querySelectorAll(".tilt").forEach(function(el){
-  el.addEventListener("pointermove",function(e){
-   if(!fxOn())return;
-   var r=el.getBoundingClientRect();
-   var x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-   el.style.setProperty("--mx",(x*100)+"%");el.style.setProperty("--my",(y*100)+"%");
-   el.style.setProperty("--rx",((.5-y)*7)+"deg");el.style.setProperty("--ry",((x-.5)*9)+"deg");
-  });
-  el.addEventListener("pointerleave",function(){
-   el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");});
+ /* بطاقات قابلة للضغط بلوحة المفاتيح */
+ document.querySelectorAll(".book-card,.stack").forEach(function(el){
   el.addEventListener("keydown",function(e){
-   if((e.key==="Enter"||e.key===" ")&&el.getAttribute("role")==="button"){
-    e.preventDefault();el.click();}});
+   if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click();}});
  });
- var stack=document.querySelector(".stack");
- if(stack)stack.addEventListener("keydown",function(e){
-  if(e.key==="Enter"||e.key===" "){e.preventDefault();stack.click();}});
- var fxToggle=document.getElementById("fx-toggle");
- if(fxToggle)fxToggle.addEventListener("change",function(){
-  state.fx=fxToggle.checked;syncFx();render(false);});
  if(state.tab==="home")mountHomeViz();
  if(state.tab==="network")mountNetworkViz();
 }
-/* جسيمات نور + توهج مؤشر + تقدم قراءة */
-var fxEls={};
-function syncFx(){
- ["particles","cursor-glow","scroll-progress"].forEach(function(id){
-  if(fxEls[id]){fxEls[id].remove();delete fxEls[id];}});
- if(!fxOn())return;
- var canvas=document.createElement("canvas");canvas.id="particles";canvas.setAttribute("aria-hidden","true");
- document.body.appendChild(canvas);fxEls.particles=canvas;
- var ctx=canvas.getContext("2d"),w=0,h=0;
- function resize(){w=window.innerWidth;h=window.innerHeight;canvas.width=w;canvas.height=h;}
- resize();window.addEventListener("resize",resize);
- var N=Math.min(46,Math.floor(w*h/34000)),ps=[];
- for(var i=0;i<N;i++)ps.push({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.9,
-  vx:(Math.random()-.5)*.16,vy:-.05-Math.random()*.22,p:Math.random()*Math.PI*2});
- var accent=getComputedStyle(document.documentElement).getPropertyValue("--accent").trim()||"#f6cd73";
- var t=0,last=0;
- (function tick(now){ if(!canvas.isConnected)return; requestAnimationFrame(tick);
-  if(document.hidden||now-last<33)return; last=now;t+=.033;
-  ctx.clearRect(0,0,w,h);
-  ps.forEach(function(p){p.x+=p.vx+Math.sin(t+p.p)*.08;p.y+=p.vy;
-   if(p.y<-4){p.y=h+4;p.x=Math.random()*w;}
-   if(p.x<-4)p.x=w+4; if(p.x>w+4)p.x=-4;
-   var tw=.35+.65*Math.abs(Math.sin(t*.9+p.p));
-   ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
-   ctx.fillStyle=accent;ctx.globalAlpha=.34*tw;ctx.fill();});
-  ctx.globalAlpha=1;
- })(performance.now());
- if(window.matchMedia&&window.matchMedia("(pointer: fine)").matches){
-  var glow=document.createElement("div");glow.className="cursor-glow";glow.setAttribute("aria-hidden","true");
-  document.body.appendChild(glow);fxEls["cursor-glow"]=glow;
-  var gx=-400,gy=-400,cx=-400,cy=-400;
-  window.addEventListener("pointermove",function(e){gx=e.clientX;gy=e.clientY;},{passive:true});
-  (function gtick(){ if(!glow.isConnected)return; requestAnimationFrame(gtick);
-   cx+=(gx-cx)*.12;cy+=(gy-cy)*.12;
-   glow.style.transform="translate("+(cx-260)+"px,"+(cy-260)+"px)";})();
- }
- var prog=document.createElement("div");prog.className="scroll-progress";prog.setAttribute("aria-hidden","true");
- document.body.appendChild(prog);fxEls["scroll-progress"]=prog;
- function updateProg(){var max=document.documentElement.scrollHeight-window.innerHeight;
-  var k=max>0?Math.min(1,window.scrollY/max):0;
-  prog.style.transform="scaleX("+k+")";}
- window.addEventListener("scroll",updateProg,{passive:true});
- window.addEventListener("resize",updateProg);
- updateProg();
-}
-/* سحب من الحواف لفتح القائمة */
-var touchStart=null;
-document.addEventListener("touchstart",function(e){
- var t=e.touches[0];if(t)touchStart={x:t.clientX,y:t.clientY};
-},{passive:true});
-document.addEventListener("touchend",function(e){
- var start=touchStart,t=e.changedTouches[0];touchStart=null;
- if(!start||!t)return;
- var dx=t.clientX-start.x,dy=Math.abs(t.clientY-start.y);
- if(dy>70)return;
- if(start.x>window.innerWidth-28&&dx<-45){state.drawer="right";render(false);}
- else if(start.x<28&&dx>45){state.drawer="left";render(false);}
- else if(state.drawer==="right"&&dx>70){state.drawer=null;render(false);}
- else if(state.drawer==="left"&&dx<-70){state.drawer=null;render(false);}
-},{passive:true});
-
 /* ================= أحداث ================= */
 document.addEventListener("click",function(e){
  var el=e.target.closest("[data-action]");if(!el)return;
  var action=el.getAttribute("data-action");
  switch(action){
   case "go":go(el.getAttribute("data-tab"));break;
-  case "open-drawer":state.drawer=el.getAttribute("data-side");render(false);break;
-  case "close-drawer":state.drawer=null;render(false);break;
-  case "theme":{state.themeId=el.getAttribute("data-theme");
-   var t=THEMES.find(function(x){return x.id===state.themeId;});if(t)applyTheme(t);
-   syncFx();render(false);break;}
+  case "open-sheet":state.sheet=el.getAttribute("data-sheet");render(false);
+   if(state.sheet==="search"){var si=document.getElementById("sheet-search");if(si)si.focus();}
+   break;
+  case "close-sheet":state.sheet=null;render(false);break;
+  case "appearance":state.appearance=el.getAttribute("data-appearance");
+   applyAppearance(state.appearance);render(false);break;
+  case "fx-toggle":state.fx=!state.fx;render(false);break;
   case "stack-next":state.stackIdx=(state.stackIdx+1)%4;render(false);break;
   case "home-preview":state.homePreview=el.getAttribute("data-view");render(false);break;
   case "open-book":openBook(el.getAttribute("data-book"));break;
@@ -1929,7 +1999,7 @@ document.addEventListener("click",function(e){
   case "books-page":state.booksPage=Number(el.getAttribute("data-page"));render(true);break;
   case "books-retry":booksError="";render(false);ensureBooks();break;
   case "check-example":state.checkQ=el.getAttribute("data-q");state.checkSubmitted=state.checkQ;
-   state.checkPage=0;state.checkError="";runCheck();break;
+   state.checkPage=0;state.checkError="";state.sheet=null;state.tab="check";runCheck();break;
   case "check-page":state.checkPage=Number(el.getAttribute("data-page"));render(true);break;
   case "check-retry":state.checkError="";runCheck();break;
   case "weak-kind":state.weakKind=el.getAttribute("data-kind");state.weakPage=0;render(false);ensureWeak();break;
@@ -1989,7 +2059,14 @@ document.addEventListener("submit",function(e){
  var form=e.target.closest("[data-form]");if(!form)return;
  e.preventDefault();
  var kind=form.getAttribute("data-form");
- if(kind==="jump"){
+ if(kind==="sheet-search"){
+  var sq=document.getElementById("sheet-search");
+  state.searchDraft=sq?sq.value:"";
+  if(state.searchDraft.trim().length>=2){
+   state.checkQ=state.searchDraft.trim();state.checkSubmitted=state.checkQ;
+   state.checkPage=0;state.checkError="";state.sheet=null;state.tab="check";runCheck();
+  }
+ }else if(kind==="jump"){
   var input=document.getElementById("jump-num");
   state.jump=input?input.value:"";
   var n=Number(state.jump.replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d);}));
@@ -2018,6 +2095,8 @@ document.addEventListener("change",function(e){
  else if(kind==="check-book"){state.checkBook=el.value;}
 });
 document.addEventListener("input",function(e){
+ var draft=e.target.closest("[data-search-draft]");
+ if(draft){state.searchDraft=draft.value;return;}
  var el=e.target.closest("[data-picker]");if(!el)return;
  var which=el.getAttribute("data-picker");
  var list=document.getElementById("picker-list-"+which);if(!list)return;
@@ -2032,9 +2111,17 @@ document.addEventListener("input",function(e){
 });
 
 /* ================= بدء ================= */
-applyTheme(THEMES[0]);
+applyAppearance(state.appearance);
 render(false);
-syncFx();
+if(window.matchMedia){
+ var mq=window.matchMedia("(prefers-color-scheme: dark)");
+ var onScheme=function(){if(state.appearance==="system")render(false);};
+ if(mq.addEventListener)mq.addEventListener("change",onScheme);
+ else if(mq.addListener)mq.addListener(onScheme);
+}
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&state.sheet){state.sheet=null;render(false);}
+});
 </script>
 </body>
 </html>
