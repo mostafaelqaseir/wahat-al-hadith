@@ -339,6 +339,7 @@ var NAV=[
  {id:"check",label:"تحقّق من حديث",short:"تحقّق"},{id:"narrators",label:"الرواة",short:"الرواة"},
  {id:"weak",label:"الضعيف والموضوع",short:"الضعيف"},{id:"learn",label:"مصطلح الحديث",short:"المصطلح"},
  {id:"quiz",label:"اختبر نفسك",short:"اختبر"},{id:"network",label:"المدارات والشجرة",short:"الشجرة"},
+ {id:"fath",label:"فتح الباري",short:"فتح الباري"},
  {id:"sources",label:"المصادر والمنهجية",short:"المصادر"}
 ];
 var PRIMARY_TABS=["home","books","check","narrators","network"];
@@ -361,6 +362,7 @@ var ICON_PATHS={
  chevron:["M6 9.5l6 6 6-6"],
  more:["M5 12v.3M12 12v.3M19 12v.3"]
 };
+ICON_PATHS.fath=ICON_PATHS.books;
 function icon(name,size){size=size||24;
  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor"'+
   ' stroke-width="'+(name==="more"?3.2:1.7)+'" stroke-linecap="round" stroke-linejoin="round"'+
@@ -539,6 +541,61 @@ function chainHtml(bookId,num){
  return html;
 }
 var chainOpen={};
+function refLink(url,label){return '<a class="chip" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>';}
+function fathHtml(){
+ return '<div class="space-y">'+sectionTitle("فتح الباري","شرح صحيح البخاري للحافظ أحمد بن علي بن حجر العسقلاني")+
+ '<section class="glass pad"><h3>الطبعة السلفية الأولى</h3><p>المكتبة السلفية بمصر · ١٣٨٠–١٣٩٠ هـ. اختر القراءة النصية أو راجع صورة المطبوع في تراث.</p><div class="flex-wrap">'+
+ refLink("https://shamela.ws/book/1673","الشاملة · فهرس الكتاب والبحث")+refLink("https://turath.io/book/1673","تراث · القراءة والمصوّرات")+
+ '</div></section><section class="glass pad"><h3>من أبواب الشرح</h3><div class="flex-wrap">'+
+ refLink("https://www.islamweb.net/ar/library/content/52/2/باب-بدء-الوحي","باب بدء الوحي")+
+ refLink("https://www.islamweb.net/amp/ar/library/content/52/161/باب-فضل-العلم","باب فضل العلم")+
+ '</div><p class="small dim">تفتح الأبواب في إسلام ويب. قد تختلف أرقام الصفحات والأحاديث بين الطبعات، فطابق الباب والمتن.</p></section>'+
+ '<section class="glass pad"><h3>أصل المتن · صحيح البخاري</h3><p>الطبعة السلطانية، بولاق، ١٣١١ هـ</p><div class="flex-wrap">'+refLink("https://shamela.ws/book/1681","الشاملة")+refLink("https://turath.io/book/1681","تراث")+refLink("https://islamarchive.cc//audio_book/250?sub=830","أرشيف الإسلام · دروس منها كتاب التفسير بالبخاري")+'</div></section></div>';
+}
+function explanation(h){
+ const t=normalizeAr(h.text);
+ const entry=[
+ ["إنما الأعمال بالنيات",4560,"قيمة العمل تتعلق بقصد صاحبه، وقد يتشابه عمل شخصين ويختلف أجرهما باختلاف ما أراد كل منهما."],
+ ["إنما الأعمال بالنية",4560,"تختلف قيمة العمل باختلاف القصد، ومثال ذلك الهجرة وما يبتغيه المهاجر منها."],
+ ["حتى يحب لأخيه ما يحب لنفسه",66520,"من كمال الإيمان أن تتمنى لأخيك من الخير مثل ما تتمناه لنفسك."],
+ ["الطهور شطر الإيمان",65004,"يبين الحديث فضل الطهارة والذكر والصلاة، وأن القرآن حجة للإنسان إن عمل به أو عليه إن أعرض عنه."],
+ ["الدين النصيحة",4309,"تشمل النصيحة الإخلاص لله واتباع كتابه ورسوله وإرادة الخير لأئمة المسلمين وعامتهم."],
+ ["المسلم من سلم المسلمون من لسانه ويده",10101,"من صفات المسلم أن يكف عن الناس أذى القول والفعل، والهجرة تشمل ترك المنهي عنه."],
+ ["من غدا إلى المسجد أو راح",5436,"يبشّر الحديث من يقصد المسجد بكرامة وضيافة في الجنة تتجدد مع ذهابه."]
+ ].find(e=>t.includes(normalizeAr(e[0])));
+ return '<details class="glass-soft pad" style="margin-top:12px"><summary style="cursor:pointer;font-weight:650">'+(entry?"شرح مختصر لمعنى العبارة":"مصادر الشرح")+'</summary>'+
+ (entry?'<p>«'+esc(entry[0])+'»</p><p>'+entry[2]+'</p><p class="dim small">توضيح للعبارة المطابقة فقط، وقد يختلف لفظ الرواية. راجع النص والتخريج في المصدر.</p>'+refLink("https://hadeethenc.com/ar/browse/hadith/"+entry[1],"موسوعة الأحاديث النبوية"):'<p>لا يوجد شرح مطابق مضمّن. ابحث بجزء من المتن في المصدر وتحقّق من الرواية.</p>'+refLink("https://hadeethenc.com/ar/home","موسوعة الأحاديث النبوية"))+
+ (h.book==="bukhari"?'<button type="button" class="chip" data-action="go" data-tab="fath">فتح الباري · الفهرس</button>':'')+'</details>';
+}
+function journey(book,num){
+ const list=((CHAINS[book]||{})[num]||[]).slice().reverse().map(i=>NARRATORS[i]).filter(Boolean);
+ if(!list.length)return;
+ const d=document.createElement("dialog");d.className="trip";d.setAttribute("aria-label","رحلة الحديث");
+ d.innerHTML='<div class="flex-wrap"><b style="flex:1">رحلة الحديث</b><button class="chip" data-end>إغلاق</button></div><p>'+esc(BOOK_BY_ID[book].ar)+' · '+arNum(num)+'</p>'+
+ '<div class="tripSky"><div class="tripRail"></div><div class="tripName" aria-live="polite"></div></div><div class="flex-wrap" style="justify-content:center;margin:14px 0"><button class="chip" data-prev>السابق</button><button class="btn-accent" data-play>تشغيل</button><button class="chip" data-next>التالي</button></div><div class="tripList"></div><p class="small dim">ترتيب الأسماء المستخرجة آليًا من آخر الإسناد إلى أوله. قد تنقص أسماء أو تختلف المطابقة، ولا يثبت العرض اتصال السند أو صحة الحديث.</p>';
+ document.body.append(d);
+ let i=0,timer;const el=x=>d.querySelector(x);
+ const rail=el(".tripRail");
+ function pause(){clearInterval(timer);timer=null;el("[data-play]").textContent=i===list.length-1?"إعادة":"تشغيل"}
+ function draw(){
+  const n=list[i];
+  el(".tripName").innerHTML='<small>'+arNum(i+1)+' من '+arNum(list.length)+'</small><h3>'+esc(n.name)+'</h3><span>'+esc(GRADE_LABELS[n.gradeCat]||"")+(n.tabaqa?" · الطبقة "+arNum(n.tabaqa):"")+'</span>';
+  Array.from(rail.children).forEach((b,j)=>b.setAttribute("aria-current",j===i?"step":"false"));
+  rail.children[i].scrollIntoView({block:"nearest",inline:"center",behavior:fxOn()?"smooth":"instant"});
+  el("[data-prev]").disabled=i===0;el("[data-next]").disabled=i===list.length-1;
+  el(".tripList").innerHTML='<button class="chip" data-bio>ترجمة الراوي ومواضعه</button>';
+  el("[data-bio]").onclick=()=>{d.close();openNarrator(n.id)};
+  if(i===list.length-1||!timer)pause();
+ }
+ list.forEach((n,j)=>{const b=document.createElement("button");b.textContent=arNum(j+1);b.title=n.name;b.setAttribute("aria-label",n.name);b.onclick=()=>{pause();i=j;draw()};rail.append(b)});
+ el("[data-end]").onclick=()=>d.close();
+ el("[data-prev]").onclick=()=>{pause();if(i)i--;draw()};
+ el("[data-next]").onclick=()=>{pause();if(i+1<list.length)i++;draw()};
+ el("[data-play]").onclick=()=>{if(timer)return pause();if(i===list.length-1)i=0;draw();timer=setInterval(()=>{i++;draw()},3200);el("[data-play]").textContent="إيقاف"};
+ if(list.length===1)el("[data-play]").hidden=true;
+ d.onclose=()=>{pause();d.remove()};d.showModal();draw()
+}
+
 function hadithCard(h,showChain){
  if(showChain===undefined)showChain=true;
  var key=h.book+":"+h.num, wk=weakKindOf(h), chain=(CHAINS[h.book]||{})[h.num]||[];
@@ -564,6 +621,9 @@ function hadithCard(h,showChain){
   if(open)html+='<div style="margin-top:.75rem">'+chainHtml(h.book,h.num)+'</div>';
   html+='</div>';
  }
+ if(h.book==="bukhari"&&Number(h.num)===1&&normalizeAr(h.text).includes(normalizeAr("إنما الأعمال بالنيات")))html+=refLink("https://shamela.ws/book/1681/10","مقارنة النص · السلطانية، ج١ ص٦");
+ if(chain.length)html+='<button type="button" style="margin-top:12px" class="btn-accent" data-action="journey" data-key="'+esc(key)+'">رحلة الحديث · '+arNum(chain.length)+' أسماء</button>';
+ html+=explanation(h);
  return html+'</article>';
 }
 function pagerHtml(page,total,perPage,action){
@@ -1212,7 +1272,7 @@ function checkHtml(){
   var r=state.checkResults,perPage=15;
   var pageItems=r.items.slice(state.checkPage*perPage,state.checkPage*perPage+perPage);
   html+='<p class="dim">'+(r.total?"عدد النتائج في "+esc(r.scope)+" هو "+arNum(r.total):"لم نجد العبارة في "+esc(r.scope)+". جرّب كلمات أقل أو لفظًا آخر.")+'</p>';
-
+  if(r.total)html+='<p class="small dim">العبارة المطابقة أولًا، ثم المواضع التي تجمع الكلمات بأي ترتيب.</p>';
   html+='<div class="space-y-sm">'+pageItems.map(function(h){return hadithCard(h);}).join("")+'</div>';
   html+=pagerHtml(state.checkPage,r.total,perPage,"check-page");
  }
@@ -1227,7 +1287,8 @@ async function runCheck(){
  state.checkLoading="جارٍ البحث…";render();
  var lists=await Promise.allSettled(ids.map(async function(id){
   var data=await fetchBook(id);
-  return data.items.filter(function(h){return h.norm.includes(q);});
+  const words=q.split(" ").filter(Boolean);
+  return data.items.filter(h=>h.norm.includes(q)||(words.length>1&&words.every(w=>h.norm.includes(w))));
  }));
  if(version!==checkVersion)return;
  var items=[],ok=[],failed=[];
@@ -1236,6 +1297,7 @@ async function runCheck(){
   if(r.status==="fulfilled"){ok.push(name);items=items.concat(r.value);}
   else failed.push(name);
  });
+ items.sort((a,b)=>Number(b.norm.includes(q))-Number(a.norm.includes(q)));
  state.checkLoading="";
  if(ok.length)state.checkResults={items:items,total:items.length,scope:ok.length===6?"الكتب الستة":ok.join("، ")};
  if(failed.length)state.checkError="لم يشمل البحث هذه الكتب لتعذّر تحميلها — "+failed.join("، ");
@@ -1401,7 +1463,7 @@ function narratorsHtml(){
   }).join("")+'</div>';
  var q=normalizeAr(state.narrSubmitted);
  var list=SORTED_NARR.filter(function(n){
-  if(q&&n.norm.indexOf(q)<0)return false;
+  if(q&&!q.split(" ").every(w=>n.norm.includes(w)))return false;
   if(state.narrGrade&&n.gradeCat!==state.narrGrade)return false;
   if(state.narrBook&&n.books.split(",").indexOf(state.narrBook)<0)return false;
   return true;
@@ -1990,6 +2052,7 @@ function sectionHtml(){
   case "learn":return learnHtml();
   case "quiz":return quizHtml();
   case "network":return networkHtml();
+  case "fath":return fathHtml();
   case "sources":return sourcesHtml();
  }
  return homeHtml();
@@ -2067,6 +2130,7 @@ document.addEventListener("click",function(e){
   case "open-book":openBook(el.getAttribute("data-book"));break;
   case "open-narrator":openNarrator(Number(el.getAttribute("data-id")));break;
   case "grade-browse":state.narrGrade=el.getAttribute("data-grade");state.narrPage=0;go("narrators");break;
+  case "journey":{const [book,num]=el.dataset.key.split(":");journey(book,Number(num));break;}
   case "toggle-chain":{var key=el.getAttribute("data-key");chainOpen[key]=!chainOpen[key];render(false);break;}
   case "books-select":state.book=el.getAttribute("data-book");state.focusNum=null;
    state.booksPage=0;state.booksChapter="";booksData=null;booksError="";render(false);ensureBooks();break;
@@ -2197,6 +2261,78 @@ if(window.matchMedia){
 document.addEventListener("keydown",function(e){
  if(e.key==="Escape"&&state.sheet){state.sheet=null;render(false);}
 });
+</script>
+<style>
+.trip{width:min(92vw,480px);max-height:90dvh;overflow:auto;margin:auto;border:1px solid #80808033;background:var(--bg,#fff);color:var(--text);border-radius:26px;padding:21px;text-align:right}
+.trip::backdrop{background:#071a28a1;backdrop-filter:blur(6px)}
+.tripSky{padding:24px 10px;background:radial-gradient(ellipse at 50% 0,#21645c,#0e2537 75%);color:#fff;border-radius:21px;text-align:center}
+.tripRail{display:flex;gap:9px;overflow:auto;align-items:center;padding:14px 9px;background:linear-gradient(#ffffff55,#ffffff55) center/100% 1px no-repeat}
+.tripRail button{color:white;flex:0 0 44px;height:44px;border-radius:50%;background:#254a54;border:1px solid #89bfb3}
+.tripRail button[aria-current=step]{background:#ffe0a0;color:#432c09;box-shadow:0 0 18px #ffc457b0}
+.tripName{min-height:146px;display:grid;align-content:center;gap:8px}.tripName h3{font-size:1.24rem;color:white;line-height:1.7;margin:0}.tripName small{color:#ffe0a0}
+.trip button:disabled{opacity:.38}.tripList{text-align:center}
+</style><style>
+.spbox{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 225px}
+.spbox input{flex:1;min-width:0!important;width:0!important;margin-top:0!important}
+.spmic{border:0;border-radius:50%;width:44px;height:44px;flex:none;color:white;background:#087557;display:grid;place-items:center;cursor:pointer}
+.spmic[aria-pressed=true]{background:#bb3433;box-shadow:0 0 0 4px #e2474733}
+#spmsg{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:99999;max-width:92vw;width:max-content;padding:10px 16px;border-radius:18px;background:#16372f;color:white;font:15px/1.65 system-ui;text-align:center;pointer-events:none}
+#spmsg:empty{display:none}
+</style>
+<script>
+(function(){
+ const api=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const note=document.createElement('div');note.id='spmsg';note.role='status';document.body.append(note);
+ let active=null,hide;
+ function say(t,ms=5200){clearTimeout(hide);note.textContent=t;hide=setTimeout(()=>note.textContent='',ms)}
+ function finish(a,abort=false){
+  if(active!==a)return;
+  active=null;clearTimeout(a.timer);a.btn.setAttribute('aria-pressed','false');say('');
+  if(abort)try{a.rec.abort()}catch(e){}
+ }
+ function clean(t){return t.replace(/[؟،.!؛]/g,' ').replace(/^\s*(?:ابحث عن|ابحث|إبحث عن|دور على)\s+/,'').replace(/\s+/g,' ').trim()}
+ function listen(input,btn){
+  if(active){let same=active.btn===btn;finish(active,true);if(same)return}
+  if(!api){input.focus();say('استخدم ميكروفون لوحة المفاتيح للإملاء أو اكتب بحثك.');return}
+  try{
+   let seen=false;try{seen=sessionStorage.getItem("mic-info")==="1"}catch(e){}
+   if(!seen){if(!confirm("قد يرسل المتصفح صوتك إلى خدمة التعرف عبر الإنترنت. لا تحفظ الصفحة تسجيلًا. هل تريد بدء الإملاء؟"))return;try{sessionStorage.setItem("mic-info","1")}catch(e){}}
+   const rec=new api(),a=active={rec,btn,input};
+   rec.lang=Array.from(navigator.languages||[]).find(l=>/^ar-/i.test(l))||'ar-SA';
+   rec.continuous=false;rec.interimResults=true;
+   rec.onresult=e=>{
+    if(active!==a||!input.isConnected)return;
+    const result=e.results[e.resultIndex],t=clean(result[0].transcript);
+    if(!result.isFinal){say(t||'أستمع…',15000);return}
+    finish(a,true);
+    if(t.length<2){say('لم ألتقط عبارة واضحة. حاول مرة أخرى.');return}
+    input.value=t;input.dispatchEvent(new Event('input',{bubbles:true}));
+    if(input.form&&['sheet-search','check-q','narr-q'].includes(input.id))input.form.requestSubmit();
+    say('بحثت عن «'+t+'»',2400)
+   };
+   rec.onerror=e=>{if(active!==a)return;finish(a);say(e.error==='not-allowed'?'لم يُسمح بالميكروفون. يمكنك الكتابة أو استخدام إملاء لوحة المفاتيح.':'تعذّر التعرف على الصوت. جرّب الإملاء أو الكتابة.')};
+   rec.onend=()=>{if(active===a){finish(a);say('لم أسمع عبارة واضحة. حاول مجددًا.')}};
+   a.timer=setTimeout(()=>{if(active===a){finish(a,true);say('انتهى وقت الاستماع.')}},20000);
+   btn.setAttribute('aria-pressed','true');say('أستمع… اضغط الميكروفون للإلغاء',20000);rec.start()
+  }catch(e){if(active)finish(active,true);say('البحث الصوتي غير متاح هنا. استخدم إملاء لوحة المفاتيح.')}
+ }
+ function attach(){
+  if(active&&!active.input.isConnected)finish(active,true);
+  for(const id of ['surah-search','madina-search','knowledge-search','check-q','sheet-search','narr-q']){
+   const input=document.getElementById(id);if(!input||input.parentElement.classList.contains('spbox'))continue;
+   const box=document.createElement('div'),btn=document.createElement('button');
+   const focused=input===document.activeElement,pos=input.selectionStart;box.className='spbox';input.before(box);box.append(input,btn);if(focused){input.focus({preventScroll:true});input.setSelectionRange(pos,pos)}
+   btn.type='button';btn.className='spmic';btn.title='بحث بالصوت — قد يعالج المتصفح الصوت عبر الإنترنت';
+   btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed','false');
+   btn.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>';
+   btn.onclick=()=>listen(input,btn);
+   input.addEventListener('input',()=>{if(active)finish(active,true)});
+  }
+ }
+ new MutationObserver(attach).observe(document.body,{childList:true,subtree:true});attach();
+ window.addEventListener('pagehide',()=>{if(active)finish(active,true)});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish(active,true)});
+})();
 </script>
 </body>
 </html>
