@@ -1708,7 +1708,7 @@ function homeHtml(){
  const now=new Date(),daily=dailyPool[now.getDay()];
  html+='<section class="front"><div class="frontHead"><div><h1>واحة الحديث</h1><p>الكتب الستة ورواتها</p></div><button class="chip" data-action="go" data-tab="library">'+icon("library",18)+' مكتبتي <span class="favCount">'+arNum(shelf.size)+'</span></button></div>'+
  '<form data-form="sheet-search" class="frontSearch"><input aria-label="بحث في الكتب الستة" id="front-q" placeholder="ابحث بعبارة من الحديث…" class="input-glass"><button class="btn-accent" type="submit">بحث</button></form>'+
- '<div class="tools2"><button class="chip" data-action="go" data-tab="books">الكتب الستة</button><button class="chip" data-action="go" data-tab="network">شجرة الرواة</button><button class="chip" data-action="go" data-tab="fath">فتح الباري</button><button class="chip" data-action="go" data-tab="sounds">الشروح الصوتية</button></div>'+
+ '<details class="mt glass"><summary>مكتبة المتون · مصطلح الحديث</summary><small>مقتطفات للمشاركة · القراءة والاستماع يفتحان موقع المصدر</small><article><small>مصطلح الحديث · البيقوني</small><h3>المنظومة البيقونية</h3><p>أبدأ بالحمد مصليًا على<br>محمد خير نبي أرسلا</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2832483/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/2842941/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><article><small>مصطلح الحديث · ابن حجر العسقلاني</small><h3>نخبة الفكر</h3><p>الخبر إما أن يكون له طرق بلا عدد معين،<br>أو مع حصر بما فوق الاثنين،<br>أو بهما، أو بواحد.</p><div><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/books/2829022/">قراءة المتن</a><a target="_blank" rel="noopener" href="https://islamhouse.com/ar/audios/4438/">استماع</a><button type="button" data-mt="text">مشاركة النص</button><button type="button" data-mt="png">بطاقة صورة</button></div><output></output></article><a href="https://shamela.ws/search" target="_blank" rel="noopener">البحث في المكتبة الشاملة ↗</a></details><div class="tools2"><button class="chip" data-action="go" data-tab="books">الكتب الستة</button><button class="chip" data-action="go" data-tab="network">شجرة الرواة</button><button class="chip" data-action="go" data-tab="fath">فتح الباري</button><button class="chip" data-action="go" data-tab="sounds">الشروح الصوتية</button></div>'+
  (validRef(lastReadKey)?btn("read","تابع القراءة · "+refName(lastReadKey),lastReadKey):"")+'</section>';
  html+='<section class="today"><div class="dayHead"><b>حديث اليوم</b><span>'+now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"})+'</span></div>'+hadithCard(daily)+'</section>';
  html+=disclaimer(true);
@@ -2945,6 +2945,41 @@ document.addEventListener("keydown",function(e){
  window.addEventListener('pagehide',()=>{if(active)finish(active,true)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)finish(active,true)});
 })();
+</script>
+<style>
+details.mt{margin:1rem 0;padding:1rem;border-radius:20px;text-align:start;line-height:1.8}
+.mt summary{font-weight:700;cursor:pointer;color:var(--accent,inherit)}
+.mt article{border-top:1px solid #85989055;padding:1rem 0;margin-top:.8rem}
+.mt h3,.mt p{margin:.45rem 0}.mt p{text-align:center;font:1.22rem/2 serif;white-space:normal}
+.mt article div{display:grid;grid-template-columns:1fr 1fr;gap:.45rem}
+.mt a,.mt button{display:block;background:#3aab8920;color:inherit;border:0;border-radius:12px;font:inherit;font-size:.92rem;text-align:center;padding:.65rem .15rem;cursor:pointer;text-decoration:none}
+.mt output{white-space:pre-line;user-select:text}
+</style>
+<script>
+document.addEventListener('click',async function(e){
+ const b=e.target.closest('.mt [data-mt]');if(!b)return;
+ const el=b.closest('article'),out=el.querySelector('output'),name=el.querySelector('h3').textContent,
+ author=el.querySelector('small').textContent.split(' · ')[1],p=el.querySelector('p').innerText,
+ title=name+' · '+author, text=p+'\n— '+title+'\n'+el.querySelector('a').href;
+ out.textContent='';
+ if(b.dataset.mt==='text'){
+ try{if(navigator.share)return await navigator.share({text})}catch(err){if(err.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text);out.textContent='تم النسخ'}catch{out.textContent=text}return
+ }
+ const c=document.createElement('canvas');c.width=1080;c.height=1080;
+ const x=c.getContext('2d');x.fillStyle='#103b37';x.fillRect(0,0,1080,1080);x.strokeStyle='#d5bd80';x.lineWidth=3;
+ for(const d of [46,59])x.strokeRect(d,d,1080-d*2,1080-d*2);
+ x.direction='rtl';x.textAlign='center';x.fillStyle='#e8ce91';x.font='bold 60px serif';x.fillText(name,540,220,880);
+ x.font='44px serif';x.fillText(author,540,890,880);
+ const lines=p.split('\n');x.fillStyle='#fffaf0';x.font='58px serif';
+ lines.forEach((v,i)=>x.fillText(v,540,565+(i-(lines.length-1)/2)*110,900));
+ c.toBlob(async blob=>{
+ if(!blob){out.textContent='تعذر إنشاء الصورة';return}
+ const file=new File([blob],name+'.png',{type:'image/png'});
+ try{if(navigator.canShare?.({files:[file]}))return await navigator.share({files:[file],title})}catch(err){if(err.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ })
+},true)
 </script>
 </body>
 </html>
