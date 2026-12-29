@@ -1,7 +1,7 @@
 (()=>{
 const names=['التفسير','علوم القرآن وأصول التفسير','التجويد والقراءات','كتب السنة','شروح الحديث','التخريج والأطراف','العلل والسؤلات الحديثية','علوم الحديث'];
 let cache;
-const norm=s=>s.normalize('NFD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').toLowerCase();
+const norm=s=>s.normalize('NFD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ٱ/g,'ا').toLowerCase();
 async function mount(el){
  if(el.dataset.loading)return;
  el.dataset.loading=1;
