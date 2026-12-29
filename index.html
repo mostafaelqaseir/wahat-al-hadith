@@ -478,6 +478,374 @@ function fxOn(){return state.fx&&!REDUCED;}
 /* ================= جلب نصوص الكتب عند الحاجة =================
    النصوص الكاملة (نحو ٤١ ميجا) لا تُضمّن في الملف؛ تُجلب من مصدرها المفتوح
    الموثق عند فتح كتاب أو بحث، وتُحفظ في ذاكرة الجلسة فقط. */
+// Arabic book headings aligned with the six Sunnah.com indexes, keyed by collection and section.
+// Nasa'i 35 follows the edition's actual range (3761–3856), not its English metadata label.
+var bookHeadings={
+ "bukhari": [
+  "",
+  "كتاب بدء الوحي",
+  "كتاب الإيمان",
+  "كتاب العلم",
+  "كتاب الوضوء",
+  "كتاب الغسل",
+  "كتاب الحيض",
+  "كتاب التيمم",
+  "كتاب الصلاة",
+  "كتاب مواقيت الصلاة",
+  "كتاب الأذان",
+  "كتاب الجمعة",
+  "كتاب صلاة الخوف",
+  "كتاب العيدين",
+  "كتاب الوتر",
+  "كتاب الاستسقاء",
+  "كتاب الكسوف",
+  "كتاب سجود القرآن",
+  "كتاب التقصير",
+  "كتاب التهجد",
+  "كتاب فضل الصلاة فى مسجد مكة والمدينة",
+  "كتاب العمل فى الصلاة",
+  "كتاب السهو",
+  "كتاب الجنائز",
+  "كتاب الزكاة",
+  "كتاب الحج",
+  "كتاب العمرة",
+  "كتاب المحصر",
+  "كتاب جزاء الصيد",
+  "كتاب فضائل المدينة",
+  "كتاب الصوم",
+  "كتاب صلاة التراويح",
+  "كتاب فضل ليلة القدر",
+  "كتاب الاعتكاف",
+  "كتاب البيوع",
+  "كتاب السلم",
+  "كتاب الشفعة",
+  "كتاب الإجارة",
+  "كتاب الحوالات",
+  "كتاب الكفالة",
+  "كتاب الوكالة",
+  "كتاب المزارعة",
+  "كتاب المساقاة",
+  "كتاب فى الاستقراض",
+  "كتاب الخصومات",
+  "كتاب فى اللقطة",
+  "كتاب المظالم",
+  "كتاب الشركة",
+  "كتاب الرهن",
+  "كتاب العتق",
+  "كتاب المكاتب",
+  "كتاب الهبة وفضلها والتحريض عليها",
+  "كتاب الشهادات",
+  "كتاب الصلح",
+  "كتاب الشروط",
+  "كتاب الوصايا",
+  "كتاب الجهاد والسير",
+  "كتاب فرض الخمس",
+  "كتاب الجزية والموادعة",
+  "كتاب بدء الخلق",
+  "كتاب أحاديث الأنبياء",
+  "كتاب المناقب",
+  "كتاب فضائل أصحاب النبي ﷺ",
+  "كتاب مناقب الأنصار",
+  "كتاب المغازى",
+  "كتاب التفسير",
+  "كتاب فضائل القرآن",
+  "كتاب النكاح",
+  "كتاب الطلاق",
+  "كتاب النفقات",
+  "كتاب الأطعمة",
+  "كتاب العقيقة",
+  "كتاب الذبائح والصيد",
+  "كتاب الأضاحي",
+  "كتاب الأشربة",
+  "كتاب المرضى",
+  "كتاب الطب",
+  "كتاب اللباس",
+  "كتاب الأدب",
+  "كتاب الاستئذان",
+  "كتاب الدعوات",
+  "كتاب الرقاق",
+  "كتاب القدر",
+  "كتاب الأيمان والنذور",
+  "كتاب كفارات الأيمان",
+  "كتاب الفرائض",
+  "كتاب الحدود",
+  "كتاب الديات",
+  "كتاب استتابة المرتدين والمعاندين وقتالهم",
+  "كتاب الإكراه",
+  "كتاب الحيل",
+  "كتاب التعبير",
+  "كتاب الفتن",
+  "كتاب الأحكام",
+  "كتاب التمنى",
+  "كتاب أخبار الآحاد",
+  "كتاب الاعتصام بالكتاب والسنة",
+  "كتاب التوحيد"
+ ],
+ "muslim": [
+  "المقدمة",
+  "كتاب الإيمان",
+  "كتاب الطهارة",
+  "كتاب الحيض",
+  "كتاب الصلاة",
+  "كتاب المساجد ومواضع الصلاة",
+  "كتاب صلاة المسافرين وقصرها",
+  "كتاب الجمعة",
+  "كتاب صلاة العيدين",
+  "كتاب صلاة الاستسقاء‏",
+  "كتاب الكسوف",
+  "كتاب الجنائز",
+  "كتاب الزكاة",
+  "كتاب الصيام",
+  "كتاب الاعتكاف",
+  "كتاب الحج",
+  "كتاب النكاح",
+  "كتاب الرضاع",
+  "كتاب الطلاق",
+  "كتاب اللعان",
+  "كتاب العتق",
+  "كتاب البيوع",
+  "كتاب المساقاة",
+  "كتاب الفرائض",
+  "كتاب الهبات",
+  "كتاب الوصية",
+  "كتاب النذر",
+  "كتاب الأيمان",
+  "كتاب القسامة والمحاربين والقصاص والديات",
+  "كتاب الحدود",
+  "كتاب الأقضية",
+  "كتاب اللقطة",
+  "كتاب الجهاد والسير",
+  "كتاب الإمارة",
+  "كتاب الصيد والذبائح وما يؤكل من الحيوان",
+  "كتاب الأضاحى",
+  "كتاب الأشربة",
+  "كتاب اللباس والزينة",
+  "كتاب الآداب",
+  "كتاب السلام",
+  "كتاب الألفاظ من الأدب وغيرها",
+  "كتاب الشعر",
+  "كتاب الرؤيا",
+  "كتاب الفضائل",
+  "كتاب فضائل الصحابة رضى الله تعالى عنهم",
+  "كتاب البر والصلة والآداب",
+  "كتاب القدر",
+  "كتاب العلم",
+  "كتاب الذكر والدعاء والتوبة والاستغفار",
+  "كتاب الرقاق",
+  "كتاب التوبة",
+  "كتاب صفات المنافقين وأحكامهم",
+  "كتاب صفة القيامة والجنة والنار",
+  "كتاب الجنة وصفة نعيمها وأهلها",
+  "كتاب الفتن وأشراط الساعة",
+  "كتاب الزهد والرقائق",
+  "كتاب التفسير"
+ ],
+ "abudawud": [
+  "",
+  "كتاب الطهارة",
+  "كتاب الصلاة",
+  "كتاب الاستسقاء",
+  "كتاب صلاة السفر",
+  "كتاب التطوع",
+  "كتاب شهر رمضان",
+  "كتاب سجود القرآن",
+  "كتاب الوتر",
+  "كتاب الزكاة",
+  "كتاب اللقطة",
+  "كتاب المناسك",
+  "كتاب النكاح",
+  "كتاب الطلاق",
+  "كتاب الصوم",
+  "كتاب الجهاد",
+  "كتاب الضحايا",
+  "كتاب الصيد",
+  "كتاب الوصايا",
+  "كتاب الفرائض",
+  "كتاب الخراج والإمارة والفىء",
+  "كتاب الجنائز",
+  "كتاب الأيمان والنذور",
+  "كتاب البيوع",
+  "كتاب الإجارة",
+  "كتاب الأقضية",
+  "كتاب العلم",
+  "كتاب الأشربة",
+  "كتاب الأطعمة",
+  "كتاب الطب",
+  "كتاب الكهانة و التطير",
+  "كتاب العتق",
+  "كتاب الحروف والقراءات",
+  "كتاب الحمام",
+  "كتاب اللباس",
+  "كتاب الترجل",
+  "كتاب الخاتم",
+  "كتاب الفتن والملاحم",
+  "كتاب المهدى",
+  "كتاب الملاحم",
+  "كتاب الحدود",
+  "كتاب الديات",
+  "كتاب السنة",
+  "كتاب الأدب"
+ ],
+ "tirmidhi": [
+  "",
+  "كتاب الطهارة",
+  "كتاب الصلاة",
+  "أبواب الوتر",
+  "كتاب الجمعة",
+  "أبواب العيدين",
+  "أبواب السفر",
+  "كتاب الزكاة",
+  "كتاب الصوم",
+  "كتاب الحج",
+  "كتاب الجنائز",
+  "كتاب النكاح",
+  "كتاب الرضاع",
+  "كتاب الطلاق واللعان",
+  "كتاب البيوع",
+  "كتاب الأحكام",
+  "كتاب الديات",
+  "كتاب الحدود",
+  "كتاب الصيد والذبائح",
+  "كتاب الأضاحى",
+  "كتاب النذور والأيمان",
+  "كتاب السير",
+  "كتاب فضائل الجهاد",
+  "كتاب الجهاد",
+  "كتاب اللباس",
+  "كتاب الأطعمة",
+  "كتاب الأشربة",
+  "كتاب البر والصلة",
+  "كتاب الطب",
+  "كتاب الفرائض",
+  "كتاب الوصايا",
+  "كتاب الولاء والهبة",
+  "كتاب القدر",
+  "كتاب الفتن",
+  "كتاب الرؤيا",
+  "كتاب الشهادات",
+  "كتاب الزهد",
+  "كتاب صفة القيامة والرقائق والورع",
+  "كتاب صفة الجنة",
+  "كتاب صفة جهنم",
+  "كتاب الإيمان",
+  "كتاب العلم",
+  "كتاب الاستئذان والآداب",
+  "كتاب الأدب",
+  "كتاب الأمثال",
+  "كتاب ثواب القرآن",
+  "كتاب القراءات",
+  "كتاب تفسير القرآن",
+  "كتاب الدعوات",
+  "كتاب المناقب"
+ ],
+ "nasai": [
+  "",
+  "كتاب الطهارة",
+  "كتاب المياه",
+  "كتاب الحيض والاستحاضة",
+  "كتاب الغسل والتيمم",
+  "كتاب الصلاة",
+  "كتاب المواقيت",
+  "كتاب الأذان",
+  "كتاب المساجد",
+  "كتاب القبلة",
+  "كتاب الإمامة",
+  "كتاب الافتتاح",
+  "كتاب التطبيق",
+  "كتاب السهو",
+  "كتاب الجمعة",
+  "كتاب تقصير الصلاة فى السفر",
+  "كتاب الكسوف",
+  "كتاب الاستسقاء",
+  "كتاب صلاة الخوف",
+  "كتاب صلاة العيدين",
+  "كتاب قيام الليل وتطوع النهار",
+  "كتاب الجنائز",
+  "كتاب الصيام",
+  "كتاب الزكاة",
+  "كتاب مناسك الحج",
+  "كتاب الجهاد",
+  "كتاب النكاح",
+  "كتاب الطلاق",
+  "كتاب الخيل",
+  "كتاب الإحباس",
+  "كتاب الوصايا",
+  "كتاب النحل",
+  "كتاب الهبة",
+  "كتاب الرقبى",
+  "كتاب العمرى",
+  "كتاب الأيمان والنذور",
+  "كتاب عشرة النساء",
+  "كتاب تحريم الدم",
+  "كتاب قسم الفىء",
+  "كتاب البيعة",
+  "كتاب العقيقة",
+  "كتاب الفرع والعتيرة",
+  "كتاب الصيد والذبائح",
+  "كتاب الضحايا",
+  "كتاب البيوع",
+  "كتاب القسامة",
+  "كتاب قطع السارق",
+  "كتاب الإيمان وشرائعه",
+  "كتاب الزينة من السنن",
+  "كتاب آداب القضاة",
+  "كتاب الاستعاذة",
+  "كتاب الأشربة"
+ ],
+ "ibnmajah": [
+  "المقدمة",
+  "كتاب الطهارة وسننها",
+  "كتاب الصلاة",
+  "كتاب الأذان والسنة فيها",
+  "كتاب المساجد والجماعات",
+  "كتاب إقامة الصلاة والسنة فيها",
+  "كتاب الجنائز",
+  "كتاب الصيام",
+  "كتاب الزكاة",
+  "كتاب النكاح",
+  "كتاب الطلاق",
+  "كتاب الكفارات",
+  "كتاب التجارات",
+  "كتاب الأحكام",
+  "كتاب الهبات",
+  "كتاب الصدقات",
+  "كتاب الرهون",
+  "كتاب الشفعة",
+  "كتاب اللقطة",
+  "كتاب العتق",
+  "كتاب الحدود",
+  "كتاب الديات",
+  "كتاب الوصايا",
+  "كتاب الفرائض",
+  "كتاب الجهاد",
+  "كتاب المناسك",
+  "كتاب الأضاحي",
+  "كتاب الذبائح",
+  "كتاب الصيد",
+  "كتاب الأطعمة",
+  "كتاب الأشربة",
+  "كتاب الطب",
+  "كتاب اللباس",
+  "كتاب الأدب",
+  "كتاب الدعاء",
+  "كتاب تعبير الرؤيا",
+  "كتاب الفتن",
+  "كتاب الزهد"
+ ]
+};
+function sectionName(id,c){
+ return (bookHeadings[id]||[])[c]||"غير مصنّف في الفهرس";
+}
+function bookSection(id,h,ranges){
+ var c=Number(h.reference&&h.reference.book);
+ if(c>0&&bookHeadings[id][c])return c;
+ if(id==="nasai"&&h.hadithnumber>=3857&&h.hadithnumber<=3938)return 35.5;
+ var found=Object.keys(ranges).filter(function(k){
+  var r=ranges[k];return r&&bookHeadings[id][k]&&h.hadithnumber>=r.hadithnumber_first&&h.hadithnumber<=r.hadithnumber_last;
+ });
+ return found.length===1?Number(found[0]):-1;
+}
+bookHeadings.nasai[35.5]="كتاب المزارعة";
 var bookCache={}; /* id -> Promise<{items,byNum,sections}> */
 function fetchBook(id,onProgress){
  if(bookCache[id])return bookCache[id];
@@ -494,11 +862,11 @@ function fetchBook(id,onProgress){
  if(onProgress)onProgress(book);
  var p=attempt(0).then(function(data){
   if(!Array.isArray(data.hadiths)||!data.hadiths.length)throw Error("Empty book");
-  var sections=(data.metadata&&data.metadata.sections)||{};
+  var sections=bookHeadings[id],ranges=(data.metadata&&data.metadata.section_details)||{};
   var items=(data.hadiths||[]).filter(function(h){return h.text&&h.hadithnumber!==0;}).map(function(h){
-   var chapter=(h.reference&&h.reference.book)||0;
+   var chapter=bookSection(id,h,ranges);
    return {book:id,num:h.hadithnumber,arabicNum:h.arabicnumber||h.hadithnumber,chapter:chapter,
-    chapterEn:sections[String(chapter)]||"",text:h.text,grades:h.grades||[],
+    text:h.text,grades:h.grades||[],
     norm:normalizeAr(h.text)};
   });
   var byNum={}; items.forEach(function(h){byNum[h.num]=h;});
@@ -602,7 +970,7 @@ function hadithCard(h,showChain){
  var html='<article class="glass fade-slide hadith-card"><header class="flex-wrap" style="margin-bottom:.75rem;font-size:.875rem">';
  html+='<span class="chip active">'+esc(BOOK_BY_ID[h.book].ar)+'</span>';
  html+='<span class="chip">حديث رقم '+arNum(h.num)+'</span>';
- if(h.chapter>0)html+='<span class="chip">الكتاب '+arNum(h.chapter)+(h.chapterEn?" · "+esc(h.chapterEn):"")+'</span>';
+ if(h.chapter!=null)html+='<span class="chip">'+esc(sectionName(h.book,h.chapter))+'</span>';
  if(h.book==="bukhari"||h.book==="muslim")html+='<span class="chip">من الصحيحين</span>';
  if(wk==="mawdu")html+='<span class="chip chip-mawdu">حُكم عليه بالوضع</span>';
  if(wk==="daif")html+='<span class="chip chip-weak">حُكم عليه بالضعف</span>';
@@ -1162,7 +1530,7 @@ function homeHtml(){
  /* حديث النية */
  var niyya=DATA.niyya;
  html+='<div class="reveal">'+sectionTitle("كيف وصل إلينا حديث؟","أول حديث في صحيح البخاري، وسلسلة رواته كما استُخرجت من إسناده. اضغط أي راوٍ لترجمته ومواضعه في الكتب الستة.")+
-  '<div style="margin-top:1rem">'+hadithCard({book:"bukhari",num:1,chapter:niyya.chapter,chapterEn:niyya.chapterEn,text:niyya.text,grades:[]},false)+
+  '<div style="margin-top:1rem">'+hadithCard({book:"bukhari",num:1,chapter:niyya.chapter,text:niyya.text,grades:[]},false)+
   '<div class="glass-soft pad" style="margin-top:.75rem">'+chainHtml("bukhari",1)+'</div></div></div>';
  /* الكتب */
  html+='<div>'+sectionTitle("الكتب الستة","أمهات كتب السنة عند أهل السنة: الصحيحان والسنن الأربعة. الأعداد هنا هي مواضع الأحاديث في المصدر الرقمي المعتمد، وقد تختلف يسيرًا بين الطبعات باختلاف عدّ المكرر والمعلّق.")+
@@ -1222,14 +1590,14 @@ function booksHtml(){
    html+='<div><h3 style="margin:0 0 .75rem;font-size:1.125rem">'+esc(book.ar)+' · حديث '+arNum(state.focusNum)+'</h3>'+
     (focus?hadithCard(focus):'<p class="glass-soft pad">لا يوجد حديث بهذا الرقم في هذا الكتاب في المصدر المعتمد.</p>')+'</div>';
   }
-  var chapters={}; data.items.forEach(function(h){if(h.chapter>0)chapters[h.chapter]=(chapters[h.chapter]||0)+1;});
+  var chapters={}; data.items.forEach(function(h){chapters[h.chapter]=(chapters[h.chapter]||0)+1;});
   var filtered=state.booksChapter===""?data.items:data.items.filter(function(h){return h.chapter===Number(state.booksChapter);});
   var perPage=15,pageItems=filtered.slice(state.booksPage*perPage,state.booksPage*perPage+perPage);
   html+='<div><label class="small" style="display:block;margin-bottom:.5rem;font-weight:600" for="chapter-sel">كتب '+esc(book.ar)+'</label>'+
    '<select id="chapter-sel" class="input-glass" style="max-width:36rem" data-change="books-chapter">'+
-   '<option value=""'+(state.booksChapter===""?" selected":"")+'>كل الكتاب ('+arNum(filtered.length)+' موضعًا في العرض الحالي)</option>'+
-   Object.keys(chapters).sort(function(a,b){return a-b;}).map(function(c){
-    return '<option value="'+c+'"'+(String(state.booksChapter)===String(c)?" selected":"")+'>الكتاب '+arNum(Number(c))+(data.sections[c]?" — "+esc(data.sections[c]):"")+' ('+arNum(chapters[c])+')</option>';
+   '<option value=""'+(state.booksChapter===""?" selected":"")+'>جميع الكتب ('+arNum(data.items.length)+' موضعًا)</option>'+
+   Object.keys(chapters).sort(function(a,b){return (a<0?Infinity:+a)-(b<0?Infinity:+b);}).map(function(c){
+    return '<option value="'+c+'"'+(String(state.booksChapter)===String(c)?" selected":"")+'>'+(c>0?arNum(Number(c))+' · ':'')+esc(sectionName(book.id,c))+' ('+arNum(chapters[c])+')</option>';
    }).join("")+'</select></div>';
   html+='<div class="space-y-sm">'+pageItems.map(function(h){return hadithCard(h);}).join("")+'</div>';
   html+=pagerHtml(state.booksPage,filtered.length,perPage,"books-page");
