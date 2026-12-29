@@ -89,4 +89,4 @@ This catalogue is a static snapshot. Linked editions and recordings retain their
 
 ## بطاقة المشاركة والصوت الطبيعي
 
-زر «مشاركة كبطاقة» يرسم النص صورة (`assets/card.js`). القراءة الآلية تستعمل صوت «كريم» المفتوح من `/wahat-al-ulum/assets/tts/`، وتفاصيله وتراخيصه في README ذلك المجلد. إن لم يتوفر يُستعمل صوت الجهاز. تُنسخ `card.js` و`voice.js` كما هما من `wahat-al-ulum/assets/js/`.
+زر «مشاركة كبطاقة» يرسم النص صورة (`assets/card.js`). القراءة الآلية تستعمل صوت «كريم» المفتوح من `/wahat-al-ulum/assets/tts/`، وتفاصيله وتراخيصه في README ذلك المجلد. تُنسخ `card.js` و`voice.js` كما هما من `wahat-al-ulum/assets/js/`.

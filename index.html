@@ -1023,7 +1023,7 @@ function playWords(b,t){
  const same=speaking?.b===b;shutAudio();if(same)return;
  const job=speaking={b,label:b.textContent};b.textContent="■ إيقاف القراءة";b.setAttribute("aria-pressed","true");
  if(!b.parentElement.nextElementSibling?.classList.contains("voicePick"))b.parentElement.after(VoiceKit.picker());
- VoiceKit.speak(t,{end:()=>{if(job===speaking)shutAudio()},fail:()=>{if(job===speaking){shutAudio();notice("تعذّرت القراءة. تأكد من تثبيت صوت عربي على جهازك.")}}})
+ VoiceKit.speak(t,{end:()=>{if(job===speaking)shutAudio()},fail:()=>{if(job===speaking){shutAudio();notice("تعذّرت القراءة. تأكد من الإنترنت وحاول مرة أخرى.")}}})
 }
 /* قراءة بشرية لصحيح البخاري، ملف لكل حديث: archive.org/details/Sahih_Bukhari_Hadith */
 const RECORDED={"shift":[[63,1],[127,0],[538,-1],[582,0],[754,-1],[775,0],[1156,-3],[1166,-4],[1172,0]],"skip":[127,128,129,535,536,537,581,582,583,754,755,958,959,960,961,1155,1156,1157,1158,1159,1160,1161,1162,1163,1164,1165,1172,1173],"max":7563};
